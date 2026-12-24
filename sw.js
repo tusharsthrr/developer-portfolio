@@ -1,11 +1,10 @@
-const CACHE_NAME = 'tushar-portfolio-cache-v9';
+const CACHE_NAME = 'tushar-portfolio-cache-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './style.min.css',
   './script.min.js',
-  './chatbot.js',
-  './chatbot.min.js',
+  './task-manager.html',
   './hero-pfp.webp',
   './screenshot-drive-1.webp',
   './screenshot-drive-2.webp',

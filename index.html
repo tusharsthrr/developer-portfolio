@@ -5,15 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Portfolio of Tushar Kumar Suthar, BCA student and aspiring software developer focused on web projects, cinematic edits, and mobile-first digital experiences.">
-  <title>Tushar Kumar Suthar | Web Developer & UI Designer</title>
+    content="3D Interactive Portfolio of Tushar Kumar Suthar — BCA Student & Aspiring Full Stack Developer crafting futuristic, high-performance web experiences.">
+  <title>Tushar Kumar Suthar | 3D Developer Portfolio</title>
 
   <link rel="canonical" href="https://tusharsthrr.github.io/developer-portfolio/">
   <link id="favicon" rel="icon" type="image/svg+xml" href="assets/logo/tushar-pfp.svg">
 
-  <!-- DNS Prefetch and Preconnect for Google Fonts -->
+  <!-- DNS Prefetch and Preconnect -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -24,86 +25,42 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tusharsthrr.github.io/developer-portfolio/">
-  <meta property="og:title" content="Tushar Kumar Suthar | Web Developer & UI Designer">
+  <meta property="og:title" content="Tushar Kumar Suthar | 3D Developer Portfolio">
   <meta property="og:description"
-    content="Portfolio of Tushar Kumar Suthar, BCA student and aspiring software developer focused on web projects, cinematic edits, and mobile-first digital experiences.">
+    content="Portfolio of Tushar Kumar Suthar, BCA student and aspiring Full Stack Developer focused on modern web projects, 3D interfaces, and digital experiences.">
   <meta property="og:image" content="https://tusharsthrr.github.io/developer-portfolio/assets/images/preview.png">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://tusharsthrr.github.io/developer-portfolio/">
-  <meta property="twitter:title" content="Tushar Kumar Suthar | Web Developer & UI Designer">
+  <meta property="twitter:title" content="Tushar Kumar Suthar | 3D Developer Portfolio">
   <meta property="twitter:description"
-    content="Portfolio of Tushar Kumar Suthar, BCA student and aspiring software developer focused on web projects, cinematic edits, and mobile-first digital experiences.">
+    content="Portfolio of Tushar Kumar Suthar, BCA student and aspiring Full Stack Developer focused on modern web projects, 3D interfaces, and digital experiences.">
   <meta property="twitter:image" content="https://tusharsthrr.github.io/developer-portfolio/assets/images/preview.png">
 
+  <!-- Typography: Syne, Sora, Inter, JetBrains Mono -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700;800&family=Syne:wght@600;700;800&display=swap"
     rel="stylesheet">
+
   <style>
+    /* Critical Above-the-Fold & Preloader Styles */
     :root {
-      /* Premium Dark Theme Glassmorphism */
       --bg: #030307;
-      --bg-soft: rgba(10, 10, 18, 0.6);
-      --panel: rgba(18, 18, 29, 0.45);
-      --panel-strong: rgba(28, 28, 45, 0.65);
-      --line: rgba(255, 255, 255, 0.06);
-      --line-strong: rgba(255, 255, 255, 0.12);
       --text: #f8fafc;
       --muted: #94a3b8;
-
-      /* Vibrant Glowing Neons */
       --accent: #38bdf8;
-      /* Neon Cyan */
-      --accent-soft: rgba(56, 189, 248, 0.08);
       --purple: #a78bfa;
-      /* Neon Purple */
-      --purple-soft: rgba(167, 139, 250, 0.08);
-      --gold: #fbbf24;
-      /* Neon Gold */
-      --gold-soft: rgba(251, 191, 36, 0.08);
       --cyan: #22d3ee;
-      --coral: #f87171;
-      --green: #34d399;
-
-      --navbar-height: 64px;
-      --navbar-top: 24px;
-      --navbar-top-mobile: 16px;
-
-      --shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.3);
-      --glass-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
-      --header-bg: rgba(7, 7, 12, 0.4);
-      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      --transition-fast: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     body.light-mode {
-      /* Premium Light Theme Glassmorphism */
-      --bg: #f8fafc;
-      --bg-soft: rgba(241, 245, 249, 0.6);
-      --panel: rgba(255, 255, 255, 0.4);
-      --panel-strong: rgba(255, 255, 255, 0.7);
-      --line: rgba(15, 23, 42, 0.06);
-      --line-strong: rgba(15, 23, 42, 0.12);
+      --bg: #f4f7fb;
       --text: #0f172a;
       --muted: #475569;
-
       --accent: #0284c7;
-      /* Premium Deep Blue */
-      --accent-soft: rgba(2, 132, 199, 0.06);
       --purple: #7c3aed;
-      /* Premium Purple */
-      --purple-soft: rgba(124, 58, 237, 0.06);
-      --gold: #d97706;
-      /* Premium Amber */
-      --gold-soft: rgba(217, 119, 6, 0.06);
       --cyan: #0891b2;
-      --coral: #dc2626;
-      --green: #16a34a;
-
-      --shadow: 0 6px 16px 0 rgba(15, 23, 42, 0.05);
-      --glass-shadow: 0 8px 24px 0 rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.5);
-      --header-bg: rgba(255, 255, 255, 0.4);
     }
 
     * {
@@ -119,470 +76,41 @@
       min-height: 100vh;
       overflow-x: hidden;
       background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-      background-size: 64px 64px;
-      background-attachment: fixed;
       color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      transition: background-color 0.5s ease, color 0.5s ease;
-      line-height: 1.6;
-      letter-spacing: -0.01em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    body.light-mode {
-      background-image:
-        linear-gradient(rgba(15, 23, 42, 0.015) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.015) 1px, transparent 1px);
-    }
-
-    /* Ambient Background Blobs */
-    .blob-container {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(140px);
-      opacity: 0.12;
-      transition: background-color 0.5s ease, opacity 0.5s ease;
-      mix-blend-mode: screen;
-      will-change: transform, border-radius;
-    }
-
-    body.light-mode .blob {
-      opacity: 0.05;
-      mix-blend-mode: multiply;
-      filter: blur(120px);
-    }
-
-    .blob-1 {
-      width: 55vw;
-      height: 55vw;
-      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, rgba(56, 189, 248, 0) 70%);
-      top: -15%;
-      left: -15%;
-      animation: morphBlob1 32s infinite alternate ease-in-out;
-    }
-
-    .blob-2 {
-      width: 50vw;
-      height: 50vw;
-      background: radial-gradient(circle at 70% 70%, var(--purple) 0%, rgba(167, 139, 250, 0) 70%);
-      bottom: -15%;
-      right: -10%;
-      animation: morphBlob2 38s infinite alternate ease-in-out;
-    }
-
-    .blob-3 {
-      width: 40vw;
-      height: 40vw;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 65%);
-      top: 25%;
-      left: 35%;
-      animation: morphBlob3 28s infinite alternate ease-in-out;
-    }
-
-    @keyframes morphBlob1 {
-      0% {
-        transform: translate(0, 0) scale(1);
-        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-      }
-
-      33% {
-        transform: translate(10%, 15%) scale(1.1);
-        border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%;
-      }
-
-      66% {
-        transform: translate(-8%, 12%) scale(0.95);
-        border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
-      }
-
-      100% {
-        transform: translate(0, 0) scale(1);
-        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-      }
-    }
-
-    @keyframes morphBlob2 {
-      0% {
-        transform: translate(0, 0) scale(1);
-        border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
-      }
-
-      50% {
-        transform: translate(-12%, -18%) scale(0.9);
-        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-      }
-
-      100% {
-        transform: translate(15%, 10%) scale(1.05);
-        border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%;
-      }
-    }
-
-    @keyframes morphBlob3 {
-      0% {
-        transform: translate(0, 0) scale(1);
-        border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%;
-      }
-
-      50% {
-        transform: translate(18%, -12%) scale(1.15);
-        border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
-      }
-
-      100% {
-        transform: translate(-10%, 15%) scale(0.9);
-        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
-      }
-    }
-
-    /* Custom Cursor System */
-    .custom-cursor {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    .cursor-dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 8px;
-      height: 8px;
-      background-color: var(--accent);
-      border-radius: 50%;
-      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
-      pointer-events: none;
-      z-index: 10000;
-      transition: transform 0.2s, background-color 0.3s;
-      will-change: transform;
-    }
-
-    .cursor-ring {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--accent);
-      border-radius: 50%;
-      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.3s,
-        background-color 0.3s;
-      will-change: transform;
-    }
-
-    /* Cursor Interaction States */
-    body.cursor-hovering .cursor-dot {
-      background-color: var(--purple);
-    }
-
-    body.cursor-hovering .cursor-ring {
-      border-color: var(--purple);
-      background-color: rgba(167, 139, 250, 0.05);
-    }
-
-    /* Hide native cursor only when device supports hover (computers) and reduced motion is not active */
-    @media (hover: hover) {
-      body:not(.is-loading) {
-        cursor: none;
-      }
-
-      body:not(.is-loading) a,
-      body:not(.is-loading) button,
-      body:not(.is-loading) .certificate-dot,
-      body:not(.is-loading) .certificate-control {
-        cursor: none;
-      }
-    }
-
-    #scene {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    body.nav-open,
     body.is-loading {
       overflow: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: var(--transition);
-    }
-
-    button {
-      background: none;
-      border: none;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Loading Screen (Apple-Inspired Preloader) */
     .loading-screen {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      /* make sure it's on top of everything on load */
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: #030307;
-      background-image: radial-gradient(circle at center, rgba(10, 10, 26, 0.5) 0%, #030307 100%);
-      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 0.5s;
+      background: radial-gradient(circle at 50% 45%, rgba(18, 22, 42, 0.95) 0%, #030307 75%);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.65s;
     }
 
     body.light-mode .loading-screen {
-      background-color: #f8fafc;
-      background-image: radial-gradient(circle at center, rgba(241, 245, 249, 0.6) 0%, #f8fafc 100%);
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eef2f9 80%);
     }
 
     .loading-screen.is-exiting {
       opacity: 0;
-      transform: scale(0.98);
+      transform: scale(1.04);
       visibility: hidden;
       pointer-events: none;
-    }
-
-    .loader-content {
-      text-align: center;
-      margin-top: -4vh;
-    }
-
-    .loader-welcome {
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(28px, 6vw, 42px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      animation: welcomeFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      text-shadow: 0 2px 20px rgba(255, 255, 255, 0.05);
-    }
-
-    body.light-mode .loader-welcome {
-      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
-    }
-
-    @keyframes welcomeFadeIn {
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-    }
-
-    .loader-status-container {
-      margin-top: 16px;
-      height: 24px;
-      overflow: hidden;
-    }
-
-    .loader-status-text {
-      display: block;
-      font-family: 'Poppins', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-      opacity: 0;
-      transform: translate3d(0, 8px, 0);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .loader-status-text.is-active {
-      opacity: 0.8;
-      transform: translate3d(0, 0, 0);
-    }
-
-    /* Progress Section at Bottom */
-    .loader-progress-wrap {
-      position: absolute;
-      bottom: 12%;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: min(320px, 80vw);
-    }
-
-    .loader-percentage {
-      font-family: 'Poppins', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: 0.04em;
-      opacity: 0.85;
-    }
-
-    .loader-progress-bar {
-      width: 100%;
-      height: 6px;
-      background-color: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    body.light-mode .loader-progress-bar {
-      background-color: rgba(15, 23, 42, 0.04);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-    }
-
-    .loader-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--purple), var(--accent));
-      background-size: 200% 100%;
-      border-radius: 99px;
-      transition: width 0.15s cubic-bezier(0.1, 0.8, 0.25, 1);
-      animation: shine 3s linear infinite;
-    }
-
-    /* Breathing Glow behind Progress */
-    .loader-breathing-glow {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: calc(100% + 40px);
-      height: 30px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(167, 139, 250, 0) 70%);
-      filter: blur(10px);
-      pointer-events: none;
-      z-index: -1;
-      animation: preloaderBreathe 4s infinite ease-in-out;
-    }
-
-    @keyframes preloaderBreathe {
-
-      0%,
-      100% {
-        opacity: 0.45;
-        transform: translate(-50%, -50%) scale(0.95);
-      }
-
-      50% {
-        opacity: 0.85;
-        transform: translate(-50%, -50%) scale(1.15);
-      }
-    }
-
-    /* Fixed Back to Home Scroll-to-Top Button */
-    .fixed-pfp {
-      position: fixed;
-      right: 24px;
-      bottom: 96px;
-      z-index: 90;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.15) !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(12px) scale(1);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.2s,
-        background-color 0.2s,
-        opacity 0.4s ease,
-        visibility 0.4s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--panel-strong) !important;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    body.light-mode .fixed-pfp {
-      border: 2px solid rgba(15, 23, 42, 0.08) !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
-    }
-
-    body.nav-hidden .fixed-pfp {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0) scale(1);
-    }
-
-    body.nav-hidden .fixed-pfp:hover {
-      transform: translateY(-2px) scale(1.08);
-      border-color: var(--accent) !important;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45) !important;
-      background-color: var(--accent-soft) !important;
-    }
-
-    body.nav-hidden .fixed-pfp:hover svg {
-      stroke: var(--accent);
-    }
-
-    .fixed-pfp svg {
-      width: 20px;
-      height: 20px;
-      stroke: var(--text);
-      stroke-width: 2.5;
-      fill: none;
-      transition: var(--transition-fast);
-    }
-
-    /* Header & Nav */
-    .site-header {
-      position: fixed;
-      top: var(--navbar-top);
-      left: 50%;
-      z-index: 90;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: min(1200px, calc(100% - 48px));
-      height: var(--navbar-height);
-      padding: 0 24px;
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      background-color: var(--header-bg);
-      backdrop-filter: blur(12px) saturate(180%);
-      -webkit-backdrop-filter: blur(12px) saturate(180%);
-      box-shadow: var(--glass-shadow);
-      transform: translate(-50%, -10px);
-      opacity: 0;
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.4s ease;
     }
   </style>
-  <link rel="stylesheet" href="style.min.css" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="style.min.css">
-  </noscript>
+
+  <link rel="stylesheet" href="style.min.css?v=3d2">
 
   <!-- Schema.org JSON-LD structured data -->
   <script type="application/ld+json">
@@ -598,12 +126,15 @@
       "https://x.com/tusharsthrr",
       "https://www.instagram.com/tusharsthrr?igsh=MTA0ZXZ4Mmk5OHI1cg=="
     ],
-    "jobTitle": "Frontend Developer",
+    "jobTitle": "BCA Student & Aspiring Full Stack Developer",
     "knowsAbout": [
       "Web Development",
-      "HTML",
-      "CSS",
+      "HTML5",
+      "CSS3",
       "JavaScript",
+      "React",
+      "Node.js",
+      "PostgreSQL",
       "UI/UX Design",
       "Responsive Web Design"
     ]
@@ -612,28 +143,52 @@
 </head>
 
 <body class="is-loading">
+  <!-- Skip to Content for Keyboard Accessibility -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+
   <!-- Top Scroll Progress Indicator -->
   <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 3D WebGL Scene & Fallback Ambient Canvas -->
+  <div id="webgl-container" aria-hidden="true"></div>
   <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Subtle Atmospheric Depth Layers -->
   <div class="blob-container" aria-hidden="true">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
     <div class="blob blob-3"></div>
+    <div class="noise-overlay"></div>
   </div>
+
+  <!-- Custom Interactive Cursor -->
   <div class="custom-cursor" aria-hidden="true">
     <div class="cursor-dot"></div>
     <div class="cursor-ring"></div>
   </div>
-  <div class="loading-screen" aria-live="polite" aria-label="Welcome preloader">
+
+  <!-- Premium 3D Monogram Preloader -->
+  <div class="loading-screen" aria-live="polite" aria-label="Loading portfolio experience">
+    <div class="loader-orbit-wrap" aria-hidden="true">
+      <div class="loader-ring loader-ring-outer"></div>
+      <div class="loader-ring loader-ring-inner"></div>
+      <div class="loader-monogram">
+        <span>TKS</span>
+      </div>
+    </div>
+
     <div class="loader-content">
-      <p class="loader-welcome">Welcome, Tushar.</p>
+      <p class="loader-welcome">Tushar Kumar Suthar</p>
       <div class="loader-status-container">
-        <span class="loader-status-text">Crafting Your Experience...</span>
+        <span class="loader-status-text">Initializing 3D Environment...</span>
       </div>
     </div>
 
     <div class="loader-progress-wrap">
-      <span class="loader-percentage">0%</span>
+      <div class="loader-progress-meta">
+        <span class="loader-sys-tag">SYS // 2026</span>
+        <span class="loader-percentage">0%</span>
+      </div>
       <div class="loader-progress-bar">
         <div class="loader-progress-fill"></div>
       </div>
@@ -641,12 +196,15 @@
     </div>
   </div>
 
-  <a href="#home" class="fixed-pfp" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24">
+  <!-- Floating Scroll-to-Top Button -->
+  <a href="#home" class="fixed-pfp magnetic" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   </a>
-  <div class="certificate-zoom" hidden>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="certificate-zoom" hidden role="dialog" aria-modal="true" aria-label="Certificate Preview">
     <div class="certificate-zoom-card">
       <button class="certificate-zoom-close" type="button" aria-label="Close modal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -660,15 +218,16 @@
 
   <div class="nav-overlay" aria-hidden="true"></div>
 
+  <!-- Minimal Floating 3D Glass Navigation -->
   <header class="site-header" data-reveal>
     <a class="brand" href="#home" aria-label="Tushar portfolio home">
       <div class="brand-avatar" aria-hidden="true">
-        <img src="assets/logo/tushar-pfp.svg" alt="Tushar Kumar Suthar Logo Avatar" width="50" height="50"
+        <img src="assets/logo/tushar-pfp.svg" alt="Tushar Kumar Suthar Logo Avatar" width="44" height="44"
           decoding="async">
       </div>
-      <div>
+      <div class="brand-meta">
         <strong>Tushar Kumar Suthar</strong>
-        <small>BCA Student / Software Developer</small>
+        <small>BCA Student &bull; Full Stack Aspirant</small>
       </div>
     </a>
 
@@ -683,9 +242,10 @@
 
     <div class="header-actions">
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#home">Home</a>
+        <a href="#home" class="is-active">Home</a>
         <a href="#work">Work</a>
         <a href="#achievement">Credentials</a>
+        <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="assets/resume/Tushar_Kumar_Suthar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
         <a href="#contact">Contact</a>
@@ -710,11 +270,28 @@
   </header>
 
   <main>
+    <!-- =========================================================
+         HERO SECTION: Immersive 3D Stage & Expressive Identity
+    ========================================================== -->
     <section id="home" class="hero section">
       <div class="hero-copy" data-reveal>
-        <p class="eyebrow">Portfolio / 2026</p>
-        <h1>Hi, I'm Tusharr</h1>
-        <div class="hero-role-wrapper">
+        <div class="hero-badge-row">
+          <span class="eyebrow mono-tag">// PORTFOLIO 2026</span>
+          <span class="hero-status-pill">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>Open to Internships &amp; Freelance</span>
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-greeting">Hi, I'm</span>
+          <span class="hero-name-gradient">Tushar Kumar Suthar</span>
+        </h1>
+
+        <p class="hero-identity">BCA Student <span class="sep" aria-hidden="true">|</span> Aspiring Full Stack Developer</p>
+
+        <div class="hero-role-wrapper" aria-label="Specializations">
+          <span class="role-prefix mono-tag">&gt;_</span>
           <span class="role-switcher">
             <span class="role-item active">Frontend Developer</span>
             <span class="role-item">Creative Coder</span>
@@ -723,6 +300,7 @@
             <span class="role-item">Lifelong Learner</span>
           </span>
         </div>
+
         <p class="hero-text">
           I'm a BCA student and aspiring <span class="highlight">Frontend Developer</span> with a passion for creating
           modern, responsive, and user-friendly web experiences. I enjoy transforming ideas into clean digital products
@@ -736,216 +314,317 @@
           creative solutions that solve real-world problems. My goal is to become a skilled <span class="highlight">Full
             Stack Developer</span> while continuously growing as a designer, developer, and problem solver.
         </p>
+
         <div class="hero-actions">
-          <a class="button primary magnetic" href="#work">View Work</a>
+          <a class="button primary magnetic" href="#work">
+            <span>Explore Work</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
           <a class="button glass magnetic" href="assets/resume/Tushar_Kumar_Suthar_Resume.pdf" target="_blank"
             rel="noopener noreferrer">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            Resume PDF
+            <span>Resume PDF</span>
           </a>
           <a class="button carbon magnetic" href="#contact">Let's Talk</a>
         </div>
       </div>
 
+      <!-- 3D Depth Holographic Profile Stage -->
       <aside class="hero-panel" data-reveal>
-        <div class="profile-card" aria-label="Profile photo of Tushar Kumar Suthar">
-          <img src="hero-pfp.webp" alt="Tushar Kumar Suthar - Professional Portrait" width="450" height="518"
-            decoding="async">
-        </div>
-        <div class="status-card">
-          <span class="pulse"></span>
-          <p>Open to Internships and Available for Freelance</p>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <strong data-count="12" data-suffix="+">0</strong>
-            <span>Projects Completed</span>
+        <div class="hero-3d-stage tilt-card" data-tilt-max="10">
+          <div class="hero-stage-glow" aria-hidden="true"></div>
+          <div class="profile-card" aria-label="Profile photo of Tushar Kumar Suthar">
+            <img src="hero-pfp.webp" alt="Tushar Kumar Suthar - Professional Portrait" width="450" height="518"
+              decoding="async">
+            <div class="profile-hud" aria-hidden="true">
+              <span class="hud-corner hud-tl"></span>
+              <span class="hud-corner hud-tr"></span>
+              <span class="hud-corner hud-bl"></span>
+              <span class="hud-corner hud-br"></span>
+              <div class="hud-tag">
+                <span class="hud-dot"></span>
+                <span>SILVER OAK UNIVERSITY &bull; BCA</span>
+              </div>
+            </div>
           </div>
-          <div class="stat-item">
-            <strong data-count="6" data-suffix="+">0</strong>
-            <span>Professional Certifications</span>
-          </div>
-          <div class="stat-item">
-            <strong>Frontend</strong>
-            <span>Specialization</span>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <strong data-count="12" data-suffix="+">0</strong>
+              <span>Projects Completed</span>
+            </div>
+            <div class="stat-item">
+              <strong data-count="6" data-suffix="+">0</strong>
+              <span>Certifications</span>
+            </div>
+            <div class="stat-item">
+              <strong>Frontend</strong>
+              <span>Specialization</span>
+            </div>
           </div>
         </div>
       </aside>
+
+      <!-- Scroll Indicator -->
+      <a href="#work" class="scroll-indicator" aria-label="Scroll to projects">
+        <span class="scroll-text mono-tag">SCROLL TO EXPLORE</span>
+        <span class="scroll-line" aria-hidden="true"><span class="scroll-dot"></span></span>
+      </a>
     </section>
 
+    <!-- =========================================================
+         PROJECTS SECTION: 3D Tilt Interactive Showcases
+    ========================================================== -->
     <section id="work" class="section work">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Currently Building</p>
+        <p class="eyebrow mono-tag">01 // SELECTED &amp; ACTIVE BUILDS</p>
         <h2>Actively crafting real-world web experiences.</h2>
         <p class="section-desc">
           I am actively working on real-world web development projects to strengthen my frontend skills. Each completed
-          project will be published here with source code, live demo, and technical details.
+          project is published here with source code, live demo, and technical details.
         </p>
       </div>
 
       <div class="currently-building-grid">
-        <!-- Card 1: Task Manager -->
-        <article class="project-card currently-building-card status-in-progress" data-reveal>
-          <div class="card-header">
-            <div class="project-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="15" rx="2" ry="2"></rect>
-                <line x1="9" y1="9" x2="15" y2="9"></line>
-                <line x1="9" y1="13" x2="13" y2="13"></line>
-              </svg>
+        <!-- Card 1: Task Manager (Completed) -->
+        <article class="project-card currently-building-card status-completed tilt-card" data-tilt-max="8" data-reveal>
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="card-depth-layer">
+            <div class="card-header">
+              <div class="project-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="15" rx="2" ry="2"></rect>
+                  <line x1="9" y1="9" x2="15" y2="9"></line>
+                  <line x1="9" y1="13" x2="13" y2="13"></line>
+                </svg>
+              </div>
+              <div class="status-badge status-completed">
+                <span class="status-dot"></span>
+                <span>Completed</span>
+              </div>
             </div>
-            <div class="status-badge status-in-progress">
-              <span class="status-dot"></span>
-              <span>In Progress</span>
+
+            <div class="card-body">
+              <span class="project-index mono-tag">PRJ // 01</span>
+              <h3>Task Manager</h3>
+              <p>A sleek productivity application featuring drag-and-drop task organization, priority management, smart
+                filtering, due dates, and local storage persistence.</p>
+              <div class="card-tags">
+                <span class="card-tag">HTML</span>
+                <span class="card-tag">CSS Grid</span>
+                <span class="card-tag">JavaScript</span>
+                <span class="card-tag">LocalStorage</span>
+                <span class="card-tag">Drag &amp; Drop</span>
+              </div>
+              <div class="project-links-row">
+                <a href="task-manager.html" class="view-project-btn magnetic" aria-label="Launch Task Manager Live Demo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  <span>Live Demo</span>
+                </a>
+                <a href="https://github.com/tusharsthrr" target="_blank" rel="noopener noreferrer"
+                  class="project-gh-btn magnetic" aria-label="View Tushar's GitHub Repositories">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="card-body">
-            <h3>Task Manager</h3>
-            <p>A sleek productivity application featuring drag-and-drop Kanban boards, task categorization, and local
-              storage state persistence.</p>
-            <div class="card-tags">
-              <span class="card-tag">HTML</span>
-              <span class="card-tag">CSS Grid</span>
-              <span class="card-tag">JavaScript</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="progress-labels">
-              <span>Progress</span>
-              <strong class="progress-counter" data-target="65">0%</strong>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-progress="65"
-                style="width: 65%; transform: scaleX(0); transform-origin: left;"></div>
+
+            <div class="card-footer">
+              <div class="progress-labels">
+                <span>Build Progress</span>
+                <strong class="progress-counter" data-target="100">0%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-progress="100"
+                  style="width: 100%; transform: scaleX(0); transform-origin: left;"></div>
+              </div>
             </div>
           </div>
         </article>
 
-        <!-- Card 2: Weather Dashboard -->
-        <article class="project-card currently-building-card status-planning" data-reveal>
-          <div class="card-header">
-            <div class="project-icon weather-icon-container">
-              <svg class="weather-svg" viewBox="0 0 24 24" width="24" height="24">
-                <defs>
-                  <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="1" />
-                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.2" />
-                  </radialGradient>
-                </defs>
-                <g class="sun-rays">
-                  <line x1="10" y1="2" x2="10" y2="4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
-                  <line x1="10" y1="16" x2="10" y2="18" stroke="var(--accent)" stroke-width="2"
-                    stroke-linecap="round" />
-                  <line x1="4.34" y1="4.34" x2="5.76" y2="5.76" stroke="var(--accent)" stroke-width="2"
-                    stroke-linecap="round" />
-                  <line x1="14.24" y1="14.24" x2="15.66" y2="15.66" stroke="var(--accent)" stroke-width="2"
-                    stroke-linecap="round" />
-                  <line x1="2" y1="10" x2="4" y2="10" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
-                  <line x1="16" y1="10" x2="18" y2="10" stroke="var(--accent)" stroke-width="2"
-                    stroke-linecap="round" />
-                  <line x1="5.76" y1="14.24" x2="4.34" y2="15.66" stroke="var(--accent)" stroke-width="2"
-                    stroke-linecap="round" />
-                  <line x1="15.66" y1="4.34" x2="14.24" y2="5.76" stroke="var(--accent)" stroke-width="2"
-                    stroke-linecap="round" />
-                </g>
-                <circle class="sun-core" cx="10" cy="10" r="4.5" fill="url(#sunGlow)" stroke="var(--accent)"
-                  stroke-width="1.8" />
-                <g class="weather-cloud">
-                  <path d="M16 16.5a2.5 2.5 0 0 0 2-3.9 3.5 3.5 0 0 0-6.1-2.1 3 3 0 0 0-4.4 2.8 2.5 2.5 0 0 0 .5 4.7h8z"
-                    fill="var(--panel)" stroke="var(--purple)" stroke-width="1.8" stroke-linejoin="round" />
-                </g>
-              </svg>
+        <!-- Card 2: Weather Dashboard (Planning) -->
+        <article class="project-card currently-building-card status-planning tilt-card" data-tilt-max="8" data-reveal>
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="card-depth-layer">
+            <div class="card-header">
+              <div class="project-icon weather-icon-container">
+                <svg class="weather-svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="var(--accent)" stop-opacity="1" />
+                      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.2" />
+                    </radialGradient>
+                  </defs>
+                  <g class="sun-rays">
+                    <line x1="10" y1="2" x2="10" y2="4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+                    <line x1="10" y1="16" x2="10" y2="18" stroke="var(--accent)" stroke-width="2"
+                      stroke-linecap="round" />
+                    <line x1="4.34" y1="4.34" x2="5.76" y2="5.76" stroke="var(--accent)" stroke-width="2"
+                      stroke-linecap="round" />
+                    <line x1="14.24" y1="14.24" x2="15.66" y2="15.66" stroke="var(--accent)" stroke-width="2"
+                      stroke-linecap="round" />
+                    <line x1="2" y1="10" x2="4" y2="10" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+                    <line x1="16" y1="10" x2="18" y2="10" stroke="var(--accent)" stroke-width="2"
+                      stroke-linecap="round" />
+                    <line x1="5.76" y1="14.24" x2="4.34" y2="15.66" stroke="var(--accent)" stroke-width="2"
+                      stroke-linecap="round" />
+                    <line x1="15.66" y1="4.34" x2="14.24" y2="5.76" stroke="var(--accent)" stroke-width="2"
+                      stroke-linecap="round" />
+                  </g>
+                  <circle class="sun-core" cx="10" cy="10" r="4.5" fill="url(#sunGlow)" stroke="var(--accent)"
+                    stroke-width="1.8" />
+                  <g class="weather-cloud">
+                    <path
+                      d="M16 16.5a2.5 2.5 0 0 0 2-3.9 3.5 3.5 0 0 0-6.1-2.1 3 3 0 0 0-4.4 2.8 2.5 2.5 0 0 0 .5 4.7h8z"
+                      fill="var(--panel)" stroke="var(--purple)" stroke-width="1.8" stroke-linejoin="round" />
+                  </g>
+                </svg>
+              </div>
+              <div class="status-badge status-planning">
+                <span class="status-dot"></span>
+                <span>Planning</span>
+              </div>
             </div>
-            <div class="status-badge status-planning">
-              <span class="status-dot"></span>
-              <span>Planning</span>
+
+            <div class="card-body">
+              <span class="project-index mono-tag">PRJ // 02</span>
+              <h3>Weather Dashboard</h3>
+              <p>A meteorological application fetching real-time weather metrics, UV indexes, and 5-day forecasts
+                utilizing the OpenWeather API.</p>
+              <div class="card-tags">
+                <span class="card-tag">APIs</span>
+                <span class="card-tag">Asynchronous JS</span>
+                <span class="card-tag">Flexbox</span>
+              </div>
+              <div class="project-links-row">
+                <span class="project-status-note mono-tag">In Architecture Phase</span>
+                <a href="https://github.com/tusharsthrr" target="_blank" rel="noopener noreferrer"
+                  class="project-gh-btn magnetic" aria-label="View Tushar's GitHub Profile">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="card-body">
-            <h3>Weather Dashboard</h3>
-            <p>A meteorological application fetching real-time weather metrics, UV indexes, and 5-day forecasts
-              utilizing the OpenWeather API.</p>
-            <div class="card-tags">
-              <span class="card-tag">APIs</span>
-              <span class="card-tag">Asynchronous JS</span>
-              <span class="card-tag">Flexbox</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="progress-labels">
-              <span>Progress</span>
-              <strong class="progress-counter" data-target="20">0%</strong>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-progress="20"
-                style="width: 20%; transform: scaleX(0); transform-origin: left;"></div>
+
+            <div class="card-footer">
+              <div class="progress-labels">
+                <span>Build Progress</span>
+                <strong class="progress-counter" data-target="20">0%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-progress="20"
+                  style="width: 20%; transform: scaleX(0); transform-origin: left;"></div>
+              </div>
             </div>
           </div>
         </article>
 
-        <!-- Card 3: Expense Tracker -->
-        <article class="project-card currently-building-card status-coming-next" data-reveal>
-          <div class="card-header">
-            <div class="project-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <line x1="12" y1="1" x2="12" y2="23"></line>
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-              </svg>
+        <!-- Card 3: Expense Tracker (Coming Next) -->
+        <article class="project-card currently-building-card status-coming-next tilt-card" data-tilt-max="8"
+          data-reveal>
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="card-depth-layer">
+            <div class="card-header">
+              <div class="project-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+              <div class="status-badge status-coming-next">
+                <span class="status-dot"></span>
+                <span>Coming Next</span>
+              </div>
             </div>
-            <div class="status-badge status-coming-next">
-              <span class="status-dot"></span>
-              <span>Coming Next</span>
+
+            <div class="card-body">
+              <span class="project-index mono-tag">PRJ // 03</span>
+              <h3>Expense Tracker</h3>
+              <p>A personal finance tracker implementing interactive data visualization, dynamic list filtering, and
+                transaction log systems.</p>
+              <div class="card-tags">
+                <span class="card-tag">Data Visuals</span>
+                <span class="card-tag">DOM Manipulation</span>
+                <span class="card-tag">Storage</span>
+              </div>
+              <div class="project-links-row">
+                <span class="project-status-note mono-tag">Queued Next</span>
+                <a href="https://github.com/tusharsthrr" target="_blank" rel="noopener noreferrer"
+                  class="project-gh-btn magnetic" aria-label="View Tushar's GitHub Profile">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="card-body">
-            <h3>Expense Tracker</h3>
-            <p>A personal finance tracker implementing interactive data visualization, dynamic list filtering, and
-              transaction log systems.</p>
-            <div class="card-tags">
-              <span class="card-tag">Data Visuals</span>
-              <span class="card-tag">DOM Manipulation</span>
-              <span class="card-tag">Storage</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <div class="progress-labels">
-              <span>Progress</span>
-              <strong class="progress-counter" data-target="0">0%</strong>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill" data-progress="0"
-                style="width: 0%; transform: scaleX(0); transform-origin: left;"></div>
+
+            <div class="card-footer">
+              <div class="progress-labels">
+                <span>Build Progress</span>
+                <strong class="progress-counter" data-target="0">0%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" data-progress="0"
+                  style="width: 0%; transform: scaleX(0); transform-origin: left;"></div>
+              </div>
             </div>
           </div>
         </article>
       </div>
     </section>
 
+    <!-- =========================================================
+         CREDENTIALS / ACHIEVEMENTS CAROUSEL
+    ========================================================== -->
     <section id="achievement" class="section achievement">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Continuous Learning & Professional Certifications</p>
+        <p class="eyebrow mono-tag">02 // CONTINUOUS LEARNING &amp; CERTIFICATIONS</p>
         <h2>Milestones from my learning journey.</h2>
       </div>
 
       <div class="achievement-carousel-container" data-reveal>
+        <div class="carousel-top-bar">
+          <div class="carousel-progress-track" aria-hidden="true">
+            <div class="carousel-progress-fill"></div>
+          </div>
+          <span class="carousel-counter mono-tag">1 / 6</span>
+        </div>
+
         <div class="achievement-carousel-track">
           <!-- Slide 1: Mahindra Rise -->
           <div class="achievement-slide is-active" data-slide-index="0">
             <div class="achievement-preview-wrap">
-              <div class="achievement-preview-card">
+              <div class="achievement-preview-card tilt-card" data-tilt-max="6">
                 <img class="certificate-img" src="screenshot-drive-1.webp"
                   alt="Mahindra Rise | The Quiet Power Quiz Certificate" width="800" height="571" loading="lazy"
                   decoding="async">
                 <div class="achievement-badge badge-leadership">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
                   </svg>
                   <span>Leadership</span>
@@ -953,7 +632,7 @@
                 <button class="view-cert-modal-btn" type="button" aria-label="View Full Certificate: Mahindra Rise"
                   data-src="screenshot-drive-1.webp">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
                   Quick View
@@ -964,7 +643,7 @@
             <div class="achievement-details-wrap">
               <div class="achievement-meta">
                 <span class="achievement-org">Mahindra Rise &times; Breath Beings</span>
-                <span class="achievement-year">2026</span>
+                <span class="achievement-year mono-tag">2026</span>
               </div>
               <h3 class="achievement-title">The Quiet Power Quiz</h3>
               <p class="achievement-desc">
@@ -987,12 +666,12 @@
           <!-- Slide 2: Web Development -->
           <div class="achievement-slide" data-slide-index="1">
             <div class="achievement-preview-wrap">
-              <div class="achievement-preview-card">
+              <div class="achievement-preview-card tilt-card" data-tilt-max="6">
                 <img class="certificate-img" src="screenshot-drive-2.webp" alt="Web Development Course Certification"
                   width="800" height="571" loading="lazy" decoding="async">
                 <div class="achievement-badge badge-perfect">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="8" r="7" />
                     <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12" />
                   </svg>
@@ -1001,7 +680,7 @@
                 <button class="view-cert-modal-btn" type="button" aria-label="View Full Certificate: Web Development"
                   data-src="certificate.pdf" data-is-pdf="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
                   View PDF Certificate
@@ -1012,7 +691,7 @@
             <div class="achievement-details-wrap">
               <div class="achievement-meta">
                 <span class="achievement-org">WebDevelopmentCourse.in</span>
-                <span class="achievement-year">2026</span>
+                <span class="achievement-year mono-tag">2026</span>
               </div>
               <h3 class="achievement-title">Web Development Course Certification</h3>
               <p class="achievement-desc">
@@ -1035,12 +714,12 @@
           <!-- Slide 3: IIT Bombay HTML -->
           <div class="achievement-slide" data-slide-index="2">
             <div class="achievement-preview-wrap">
-              <div class="achievement-preview-card">
+              <div class="achievement-preview-card tilt-card" data-tilt-max="6">
                 <img class="certificate-img" src="screenshot-drive-3.webp" alt="HTML Training Certification" width="800"
                   height="571" loading="lazy" decoding="async">
                 <div class="achievement-badge badge-iit">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                     <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
                   </svg>
@@ -1049,7 +728,7 @@
                 <button class="view-cert-modal-btn" type="button" aria-label="View Full Certificate: IIT Bombay HTML"
                   data-src="screenshot-drive-3.webp">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
                   Quick View
@@ -1060,7 +739,7 @@
             <div class="achievement-details-wrap">
               <div class="achievement-meta">
                 <span class="achievement-org">Spoken Tutorial, IIT Bombay &times; EduPyramids</span>
-                <span class="achievement-year">2025</span>
+                <span class="achievement-year mono-tag">2025</span>
               </div>
               <h3 class="achievement-title">HTML Training Certification</h3>
               <p class="achievement-desc">
@@ -1083,13 +762,13 @@
           <!-- Slide 4: Ethical AI -->
           <div class="achievement-slide" data-slide-index="3">
             <div class="achievement-preview-wrap">
-              <div class="achievement-preview-card">
+              <div class="achievement-preview-card tilt-card" data-tilt-max="6">
                 <img class="certificate-img" src="img-expert-talk.webp"
                   alt="Expert Talk on Ethical AI Development Certificate" width="800" height="571" loading="lazy"
                   decoding="async">
                 <div class="achievement-badge badge-ai">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path
                       d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
                   </svg>
@@ -1098,7 +777,7 @@
                 <button class="view-cert-modal-btn" type="button" aria-label="View Full Certificate: Ethical AI"
                   data-src="img-expert-talk.webp">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
                   Quick View
@@ -1109,7 +788,7 @@
             <div class="achievement-details-wrap">
               <div class="achievement-meta">
                 <span class="achievement-org">Silver Oak University</span>
-                <span class="achievement-year">2025</span>
+                <span class="achievement-year mono-tag">2025</span>
               </div>
               <h3 class="achievement-title">Expert Talk on Ethical AI Development</h3>
               <p class="achievement-desc">
@@ -1132,13 +811,13 @@
           <!-- Slide 5: Samsung Solve for Tomorrow -->
           <div class="achievement-slide" data-slide-index="4">
             <div class="achievement-preview-wrap">
-              <div class="achievement-preview-card">
+              <div class="achievement-preview-card tilt-card" data-tilt-max="6">
                 <img class="certificate-img" src="cert-participation.webp"
                   alt="Samsung Solve for Tomorrow Certificate of Participation" width="800" height="571" loading="lazy"
                   decoding="async">
                 <div class="achievement-badge badge-innovation">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
                   <span>Innovation Participant</span>
@@ -1146,7 +825,7 @@
                 <button class="view-cert-modal-btn" type="button"
                   aria-label="View Full Certificate: Samsung Solve for Tomorrow" data-src="cert-participation.webp">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
                   Quick View
@@ -1157,7 +836,7 @@
             <div class="achievement-details-wrap">
               <div class="achievement-meta">
                 <span class="achievement-org">Samsung India</span>
-                <span class="achievement-year">2026</span>
+                <span class="achievement-year mono-tag">2026</span>
               </div>
               <h3 class="achievement-title">Samsung Solve for Tomorrow 2026 | Certificate of Participation</h3>
               <p class="achievement-desc">
@@ -1181,12 +860,12 @@
           <!-- Slide 6: IIT Bombay PostgreSQL -->
           <div class="achievement-slide" data-slide-index="5">
             <div class="achievement-preview-wrap">
-              <div class="achievement-preview-card">
+              <div class="achievement-preview-card tilt-card" data-tilt-max="6">
                 <img class="certificate-img" src="cert-postgre.webp" alt="RDBMS PostgreSQL Training Certification"
                   width="800" height="571" loading="lazy" decoding="async">
                 <div class="achievement-badge badge-db">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <ellipse cx="12" cy="5" rx="9" ry="3" />
                     <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
                     <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
@@ -1196,7 +875,7 @@
                 <button class="view-cert-modal-btn" type="button"
                   aria-label="View Full Certificate: IIT Bombay PostgreSQL" data-src="cert-postgre.webp">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
                   Quick View
@@ -1207,7 +886,7 @@
             <div class="achievement-details-wrap">
               <div class="achievement-meta">
                 <span class="achievement-org">Spoken Tutorial, IIT Bombay &times; EduPyramids</span>
-                <span class="achievement-year">2026</span>
+                <span class="achievement-year mono-tag">2026</span>
               </div>
               <h3 class="achievement-title">RDBMS PostgreSQL Training Certification</h3>
               <p class="achievement-desc">
@@ -1230,14 +909,14 @@
         </div>
 
         <div class="carousel-navigation-row">
-          <button class="carousel-arrow prev" type="button" aria-label="Previous Certificate">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <button class="carousel-arrow prev magnetic" type="button" aria-label="Previous Certificate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <path d="m15 18-6-6 6-6"></path>
             </svg>
           </button>
 
-          <button class="carousel-arrow next" type="button" aria-label="Next Certificate">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <button class="carousel-arrow next magnetic" type="button" aria-label="Next Certificate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <path d="m9 6 6 6-6 6"></path>
             </svg>
           </button>
@@ -1250,106 +929,212 @@
       </p>
     </section>
 
-    <section id="skills" class="section skills-marquee-section">
-      <div class="skills-container" data-reveal>
+    <!-- =========================================================
+         SKILLS SECTION: Interactive 3D Tech Matrix & Infinite Orbit
+    ========================================================== -->
+    <section id="skills" class="section skills-section">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow mono-tag">03 // TECHNICAL ARSENAL</p>
+        <h2>Tools &amp; technologies I craft with.</h2>
+      </div>
+
+      <div class="skills-bento-grid" data-reveal>
+        <!-- Cluster 1: Frontend Architecture -->
+        <article class="skill-cluster-card tilt-card" data-tilt-max="7">
+          <div class="skill-cluster-head">
+            <span class="mono-tag">01 / INTERFACE</span>
+            <h3>Frontend &amp; Styling</h3>
+          </div>
+          <div class="skill-pills-grid">
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"
+                width="28" height="28" loading="lazy" decoding="async">
+              <span>HTML5</span>
+            </div>
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="28"
+                height="28" loading="lazy" decoding="async">
+              <span>CSS3</span>
+            </div>
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
+                alt="Tailwind CSS" width="28" height="28" loading="lazy" decoding="async">
+              <span>Tailwind CSS</span>
+            </div>
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma"
+                width="28" height="28" loading="lazy" decoding="async">
+              <span>Figma UI/UX</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cluster 2: Logic & Frameworks -->
+        <article class="skill-cluster-card tilt-card" data-tilt-max="7">
+          <div class="skill-cluster-head">
+            <span class="mono-tag">02 / ENGINEERING</span>
+            <h3>Core &amp; Frameworks</h3>
+          </div>
+          <div class="skill-pills-grid">
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                alt="JavaScript" width="28" height="28" loading="lazy" decoding="async">
+              <span>JavaScript</span>
+            </div>
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"
+                width="28" height="28" loading="lazy" decoding="async">
+              <span>React</span>
+            </div>
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js"
+                width="28" height="28" loading="lazy" decoding="async">
+              <span>Node.js</span>
+            </div>
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+                alt="PostgreSQL" width="28" height="28" loading="lazy" decoding="async">
+              <span>PostgreSQL</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cluster 3: Workflow & Ecosystem -->
+        <article class="skill-cluster-card tilt-card" data-tilt-max="7">
+          <div class="skill-cluster-head">
+            <span class="mono-tag">03 / WORKFLOW</span>
+            <h3>Tooling &amp; Build</h3>
+          </div>
+          <div class="skill-pills-grid">
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="Vite" width="28"
+                height="28" loading="lazy" decoding="async">
+              <span>Vite</span>
+            </div>
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"
+                class="icon-dark-fix" width="28" height="28" loading="lazy" decoding="async">
+              <span>GitHub</span>
+            </div>
+            <div class="skill-node">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"
+                width="28" height="28" loading="lazy" decoding="async">
+              <span>VS Code</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Ambient Marquee Strip -->
+      <div class="skills-container" data-reveal aria-hidden="true">
         <div class="skills-track">
-          <!-- First set of icons -->
           <div class="skill-icon-item" title="HTML5">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="CSS3">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="36"
-              height="36" loading="lazy" decoding="async">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="34"
+              height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="JavaScript">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-              alt="JavaScript" width="36" height="36" loading="lazy" decoding="async">
+              alt="JavaScript" width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="React">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="Node.js">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
+          </div>
+          <div class="skill-icon-item" title="PostgreSQL">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+              alt="PostgreSQL" width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="GitHub">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"
-              class="icon-dark-fix" width="36" height="36" loading="lazy" decoding="async">
+              class="icon-dark-fix" width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="VS Code">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="Figma">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="Tailwind CSS">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
-              alt="Tailwind CSS" width="36" height="36" loading="lazy" decoding="async">
+              alt="Tailwind CSS" width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="Vite">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="Vite" width="36"
-              height="36" loading="lazy" decoding="async">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="Vite" width="34"
+              height="34" loading="lazy" decoding="async">
           </div>
 
           <!-- Duplicate set for infinite loop -->
           <div class="skill-icon-item" title="HTML5">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="CSS3">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="36"
-              height="36" loading="lazy" decoding="async">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="34"
+              height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="JavaScript">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-              alt="JavaScript" width="36" height="36" loading="lazy" decoding="async">
+              alt="JavaScript" width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="React">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="Node.js">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
+          </div>
+          <div class="skill-icon-item" title="PostgreSQL">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+              alt="PostgreSQL" width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="GitHub">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"
-              class="icon-dark-fix" width="36" height="36" loading="lazy" decoding="async">
+              class="icon-dark-fix" width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="VS Code">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="Figma">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma"
-              width="36" height="36" loading="lazy" decoding="async">
+              width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="Tailwind CSS">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
-              alt="Tailwind CSS" width="36" height="36" loading="lazy" decoding="async">
+              alt="Tailwind CSS" width="34" height="34" loading="lazy" decoding="async">
           </div>
           <div class="skill-icon-item" title="Vite">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="Vite" width="36"
-              height="36" loading="lazy" decoding="async">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg" alt="Vite" width="34"
+              height="34" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
     </section>
 
+    <!-- =========================================================
+         ABOUT & JOURNEY TIMELINE
+    ========================================================== -->
     <section id="about" class="section about purpose-section">
       <div class="purpose-heading" data-reveal>
-        <p class="eyebrow">About me </p>
+        <p class="eyebrow mono-tag">04 // ABOUT &amp; TRAJECTORY</p>
         <h2>Building with Purpose</h2>
       </div>
 
       <div class="purpose-board">
-        <article class="purpose-statement" data-reveal>
-          <div class="glow-bg"></div>
-          <span>Why I Build</span>
+        <article class="purpose-statement tilt-card" data-tilt-max="5" data-reveal>
+          <div class="glow-bg" aria-hidden="true"></div>
+          <span class="mono-tag">Why I Build</span>
           <h3>Turning curiosity into useful digital experiences.</h3>
           <p>
             I am learning computer applications by building real interfaces, solving
@@ -1429,38 +1214,38 @@
         </article>
 
         <div class="purpose-path-container" data-reveal>
-          <div class="timeline-connector">
+          <div class="timeline-connector" aria-hidden="true">
             <div class="timeline-line"></div>
             <div class="timeline-progress"></div>
           </div>
           <div class="purpose-path">
-            <article class="timeline-card">
-              <div class="timeline-dot"></div>
-              <span>01</span>
+            <article class="timeline-card tilt-card" data-tilt-max="6">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <span class="mono-tag">01</span>
               <p>Foundation</p>
               <h3>Computer Applications</h3>
               <small>2025 / Started with fundamentals, logic, and problem solving.</small>
             </article>
 
-            <article class="timeline-card">
-              <div class="timeline-dot"></div>
-              <span>02</span>
+            <article class="timeline-card tilt-card" data-tilt-max="6">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <span class="mono-tag">02</span>
               <p>Practice</p>
               <h3>Web Projects</h3>
               <small>2026 / Building interfaces, websites, and creative solutions.</small>
             </article>
 
-            <article class="timeline-card">
-              <div class="timeline-dot"></div>
-              <span>03</span>
+            <article class="timeline-card tilt-card" data-tilt-max="6">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <span class="mono-tag">03</span>
               <p>Now</p>
               <h3>Silver Oak University</h3>
               <small>3rd-Semester Bachelor of Computer Application.</small>
             </article>
 
-            <article class="timeline-card">
-              <div class="timeline-dot"></div>
-              <span>04</span>
+            <article class="timeline-card tilt-card" data-tilt-max="6">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <span class="mono-tag">04</span>
               <p>NEXT</p>
               <h3>AI &amp; Full Stack Development</h3>
               <small>2026+ / Continuously exploring AI, modern web technologies, React, backend development, databases,
@@ -1478,22 +1263,23 @@
       </div>
     </section>
 
-    <!-- Section: Beyond Coding (Fun Facts) -->
+    <!-- =========================================================
+         BEYOND CODING (FUN FACTS)
+    ========================================================== -->
     <section id="fun-facts" class="section fun-facts">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Beyond Coding</p>
+        <p class="eyebrow mono-tag">05 // BEYOND CODING</p>
         <h2>A few things that describe me beyond development.</h2>
       </div>
 
       <div class="fun-facts-grid">
-        <!-- Card 1 -->
-        <article class="project-card fun-fact-card" data-reveal>
+        <article class="project-card fun-fact-card tilt-card" data-tilt-max="8" data-reveal>
           <div class="fun-fact-header">
             <div class="fun-fact-badge">
               <span class="emoji">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true" style="display: block;">
+                  aria-hidden="true">
                   <path d="M12 18V5" />
                   <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
                   <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
@@ -1513,14 +1299,13 @@
           </div>
         </article>
 
-        <!-- Card 2 -->
-        <article class="project-card fun-fact-card" data-reveal>
+        <article class="project-card fun-fact-card tilt-card" data-tilt-max="8" data-reveal>
           <div class="fun-fact-header">
             <div class="fun-fact-badge">
               <span class="emoji">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true" style="display: block;">
+                  aria-hidden="true">
                   <path
                     d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.8 1.3 1.5 1.5 2.5" />
                   <path d="M9 18h6" />
@@ -1536,14 +1321,13 @@
           </div>
         </article>
 
-        <!-- Card 3 -->
-        <article class="project-card fun-fact-card" data-reveal>
+        <article class="project-card fun-fact-card tilt-card" data-tilt-max="8" data-reveal>
           <div class="fun-fact-header">
             <div class="fun-fact-badge">
               <span class="emoji">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true" style="display: block;">
+                  aria-hidden="true">
                   <circle cx="12" cy="12" r="10" />
                   <circle cx="12" cy="12" r="6" />
                   <circle cx="12" cy="12" r="2" />
@@ -1558,17 +1342,17 @@
           </div>
         </article>
 
-        <!-- Card 4 -->
-        <article class="project-card fun-fact-card" data-reveal>
+        <article class="project-card fun-fact-card tilt-card" data-tilt-max="8" data-reveal>
           <div class="fun-fact-header">
             <div class="fun-fact-badge">
               <span class="emoji">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true" style="display: block;">
+                  aria-hidden="true">
                   <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
                   <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
-                  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+                  <path
+                    d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
                   <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
                 </svg>
               </span>
@@ -1583,14 +1367,16 @@
       </div>
     </section>
 
-    <!-- Section: GitHub Activity -->
+    <!-- =========================================================
+         GITHUB ACTIVITY
+    ========================================================== -->
     <section id="github-activity" class="section github-activity-section" data-reveal>
       <div class="section-heading">
-        <p class="eyebrow">GitHub Activity</p>
+        <p class="eyebrow mono-tag">06 // GITHUB TELEMETRY</p>
         <h2>Consistency is built one commit at a time.</h2>
       </div>
 
-      <div class="github-card">
+      <div class="github-card tilt-card" data-tilt-max="4">
         <div class="github-chart-container">
           <img class="github-chart-img" src="https://ghchart.rshah.org/38bdf8/tusharsthrr"
             alt="Tushar Kumar Suthar's GitHub Contributions Chart" width="828" height="128" loading="lazy"
@@ -1598,42 +1384,46 @@
         </div>
 
         <div class="github-card-footer">
-          <a class="button ghost small magnetic" href="https://github.com/tusharsthrr" target="_blank"
+          <a class="button glass magnetic" href="https://github.com/tusharsthrr" target="_blank"
             rel="noopener noreferrer" aria-label="View Tushar's GitHub Profile in a new tab">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"
-              style="width: 16px; height: 16px; margin-right: 8px; vertical-align: middle;">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
             </svg>
-            View GitHub Profile
+            <span>View GitHub Profile</span>
           </a>
         </div>
       </div>
     </section>
 
+    <!-- =========================================================
+         CONTACT SECTION: Cinematic Finale & EmailJS Form
+    ========================================================== -->
     <section id="contact" class="section contact">
       <div class="contact-card" data-reveal>
+        <div class="contact-aura" aria-hidden="true"></div>
         <div class="contact-copy">
-          <p class="eyebrow">Let's Make It Happen</p>
+          <p class="eyebrow mono-tag">07 // LET'S MAKE IT HAPPEN</p>
           <h2>Have a project, edit, or idea?</h2>
           <p>Let's build something crisp, useful, and visually alive.</p>
         </div>
 
         <form class="contact-form" id="contact-form" aria-label="Contact form">
-
           <label>
             <span>Name</span>
-            <input type="text" name="name" autocomplete="name" aria-label="Your Name" required>
+            <input type="text" name="name" autocomplete="name" placeholder="Your Name" aria-label="Your Name" required>
           </label>
 
           <label>
             <span>Email</span>
-            <input type="email" name="email" autocomplete="email" aria-label="Your Email" required>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Your Email"
+              required>
           </label>
 
           <label class="contact-form-full">
             <span>Message</span>
-            <textarea name="message" rows="5" aria-label="Your Message" required></textarea>
+            <textarea name="message" rows="5" placeholder="Tell me about your project or idea..."
+              aria-label="Your Message" required></textarea>
           </label>
 
           <button class="button primary magnetic" type="submit">Send Message</button>
@@ -1654,11 +1444,8 @@
           <!-- Error Message Container -->
           <div class="form-error-msg" hidden>
             <span>Oops! Something went wrong. Please try again.</span>
-            <button class="form-retry-btn" type="button"
-              style="background: none; border: none; text-decoration: underline; color: inherit; cursor: pointer; margin-left: 8px; font-weight: 600; padding: 0;">Retry</button>
+            <button class="form-retry-btn" type="button">Retry</button>
           </div>
-
-
         </form>
 
         <div class="social-links" aria-label="Social links">
@@ -1671,7 +1458,7 @@
                 <circle cx="17.5" cy="6.5" r="1"></circle>
               </svg>
             </span>
-            <span>
+            <span class="social-meta">
               <strong>Instagram</strong>
               <small>@tusharsthrr</small>
             </span>
@@ -1686,7 +1473,7 @@
                   d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
               </svg>
             </span>
-            <span>
+            <span class="social-meta">
               <strong>LinkedIn</strong>
               <small>tusharsthrr</small>
             </span>
@@ -1700,7 +1487,7 @@
                   d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
             </span>
-            <span>
+            <span class="social-meta">
               <strong>X</strong>
               <small>@tusharsthrr</small>
             </span>
@@ -1714,7 +1501,7 @@
                   d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
               </svg>
             </span>
-            <span>
+            <span class="social-meta">
               <strong>GitHub</strong>
               <small>github.com/tusharsthrr</small>
             </span>
@@ -1725,11 +1512,15 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Tushar Kumar Suthar. All rights reserved.</p>
+    <p>&copy; 2026 Tushar Kumar Suthar. Crafted with 3D precision.</p>
   </footer>
 
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
-  <script src="script.min.js" defer></script>
+  <!-- Libraries: EmailJS, Three.js, GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.min.js?v=3d" defer></script>
 </body>
 
 </html>
