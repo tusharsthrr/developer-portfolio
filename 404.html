@@ -2,21 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Page Not Found - Tushar Kumar Suthar Portfolio">
   <title>404 - Page Not Found | Tushar Kumar Suthar</title>
   
-  <link id="favicon" rel="icon" type="image/svg+xml" href="assets/logo/tushar-pfp.svg">
+  <link id="favicon" rel="icon" type="image/webp" href="assets/images/avatar.webp">
   
-  <!-- DNS Prefetch and Preconnect for Google Fonts -->
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400&family=Sora:wght@600;800&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="style.min.css">
 
   <style>
@@ -40,7 +32,7 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      overflow: hidden;
+      overflow-x: hidden;
       position: relative;
     }
 
@@ -50,8 +42,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 450px;
-      height: 450px;
+      width: min(86%,450px);
+      height: min(80%,450px);
       background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(167, 139, 250, 0.03) 50%, transparent 100%);
       filter: blur(60px);
       z-index: 0;
@@ -207,6 +199,10 @@
         margin: 0 0 24px;
       }
     }
+    body { min-height:100svh; padding:max(12px,env(safe-area-inset-top)) max(0px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(0px,env(safe-area-inset-left)) }
+    .error-container { opacity:1; transform:none }
+    .error-card,.glow-backdrop { animation:none }
+    @media(max-width:420px) { .error-card { padding:26px 16px } }
   </style>
 </head>
 <body>
@@ -247,7 +243,7 @@
 
       // Tab visibility effects
       const faviconLink = document.getElementById("favicon") || document.querySelector("link[rel*='icon']");
-      const defaultFaviconUrl = "assets/logo/tushar-pfp.svg";
+      const defaultFaviconUrl = "assets/images/avatar.webp";
       let originalTitle = document.title;
       let canvasEl = document.createElement("canvas");
       canvasEl.width = 32;

@@ -3,15 +3,12 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description"
     content="Task Manager - A productivity application by Tushar Kumar Suthar featuring drag-and-drop, priorities, smart filtering, due dates, and localStorage persistence.">
   <title>Task Manager | Tushar Kumar Suthar</title>
-  <link id="favicon" rel="icon" type="image/svg+xml" href="assets/logo/tushar-pfp.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
-    rel="stylesheet">
+  <link id="favicon" rel="icon" type="image/webp" href="assets/images/avatar.webp">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <style>
     :root {
       --bg: #030307;
@@ -247,11 +244,32 @@
       .task-item { grid-template-columns: auto 1fr auto; }
       .task-date, .priority-pill { display: none; }
     }
+    body { color-scheme:dark; min-height:100svh; padding:max(24px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(50px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)) }
+    .app-shell, .task-list { grid-template-columns:minmax(0,1fr) }
+    .task-composer input,.task-composer select { min-width:0; font-size:16px }
+    .add-btn { background:linear-gradient(120deg,#fff,#bdcdff); color:#101426 }
+    .task-title { overflow-wrap:anywhere }
+    button,.back-btn,.task-check { min-height:44px; min-width:44px }
+    .task-check { margin:0; width:26px; min-width:26px; height:26px; min-height:26px }
+    .move { display:flex; gap:6px }
+    .move button { border:1px solid var(--line-strong); background:var(--panel); color:var(--text); font-size:18px; border-radius:10px }
+    .move button:disabled { opacity:.35 }
+    .task-item { grid-template-columns:auto minmax(0,1fr) auto auto auto auto }
+    @media(max-width:820px) {
+      .task-composer { grid-template-columns:1fr }
+      .task-item { grid-template-columns:auto 1fr auto; padding:14px; gap:10px }
+      .task-title { grid-column:2/-1 }
+      .task-date { grid-column:1/3; display:block }
+      .priority-pill { display:block; justify-self:end }
+      .move { grid-column:1/3; grid-row:3 }
+      .filter-btn { padding:8px 12px }
+    }
+    @media(prefers-reduced-motion:reduce) { * { transition:none!important; transform:none!important } }
   </style>
 </head>
 
 <body>
-  <div class="app-shell">
+  <main class="app-shell">
     <header class="top-bar">
       <div>
         <h1>Task Manager</h1>
@@ -260,6 +278,7 @@
       <a class="back-btn" href="index.html">&larr; Back to Portfolio</a>
     </header>
 
+    <p hidden role="alert" id="storageWarning">Storage unavailable. Changes will last until you leave this page.</p>
     <form class="task-composer" id="taskForm">
       <input type="text" id="taskInput" placeholder="Add a new task..." aria-label="Task title" required>
       <select id="prioritySelect" aria-label="Task priority">
@@ -272,7 +291,7 @@
     </form>
 
     <div class="controls-row">
-      <div class="filter-pills" role="tablist" aria-label="Filter tasks">
+      <div class="filter-pills" role="group" aria-label="Filter tasks">
         <button class="filter-btn is-active" type="button" data-filter="all">All</button>
         <button class="filter-btn" type="button" data-filter="active">Active</button>
         <button class="filter-btn" type="button" data-filter="completed">Completed</button>
@@ -281,7 +300,7 @@
     </div>
 
     <div class="task-list" id="taskList" aria-live="polite"></div>
-  </div>
+  </main>
 
   <script>
     const STORAGE_KEY = "tushar_task_manager_v1";
@@ -296,17 +315,20 @@
     let currentFilter = "all";
     let draggedId = null;
 
-    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch {}
+    let tasks = Array.isArray(saved) ? saved : [
       { id: "1", title: "Explore Tushar's 3D Portfolio", priority: "high", due: "2026-12-25", done: false },
       { id: "2", title: "Test drag-and-drop task reordering", priority: "medium", due: "2026-12-26", done: false },
       { id: "3", title: "Review LocalStorage persistence", priority: "low", due: "2026-12-27", done: true }
     ];
 
     function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch { document.getElementById("storageWarning").hidden = false; }
     }
 
     function render() {
+      filterBtns.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.filter === currentFilter)));
       const visible = tasks.filter(t => {
         if (currentFilter === "active") return !t.done;
         if (currentFilter === "completed") return t.done;
@@ -317,7 +339,7 @@
       statsSummary.textContent = `${doneCount} / ${tasks.length} completed`;
 
       taskList.innerHTML = "";
-      visible.forEach(task => {
+      visible.forEach((task, index) => {
         const item = document.createElement("div");
         item.className = `task-item${task.done ? " is-done" : ""}`;
         item.draggable = true;
@@ -328,6 +350,10 @@
           <span class="task-title"></span>
           <span class="task-date">${task.due || "No due date"}</span>
           <span class="priority-pill priority-${task.priority}">${task.priority}</span>
+          <div class="move">
+            <button type="button" aria-label="Move task up" ${index === 0 ? "disabled" : ""}>↑</button>
+            <button type="button" aria-label="Move task down" ${index === visible.length - 1 ? "disabled" : ""}>↓</button>
+          </div>
           <button class="delete-btn" type="button" aria-label="Delete task">Delete</button>
         `;
         item.querySelector(".task-title").textContent = task.title;
@@ -342,6 +368,17 @@
           tasks = tasks.filter(t => t.id !== task.id);
           save();
           render();
+        });
+
+        item.querySelectorAll(".move button").forEach((button, direction) => {
+          button.addEventListener("click", () => {
+            const next = visible[index + (direction ? 1 : -1)];
+            const a = tasks.indexOf(task), b = tasks.indexOf(next);
+            [tasks[a], tasks[b]] = [tasks[b], tasks[a]];
+            save();
+            render();
+            taskList.children[visible.indexOf(next)].querySelector(".move button:enabled")?.focus();
+          });
         });
 
         item.addEventListener("dragstart", () => { draggedId = task.id; });
