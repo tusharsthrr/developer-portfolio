@@ -2163,3 +2163,184 @@ html:has(.switching-theme)::view-transition-new(root) {
     transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease;
   }
 }
+/* About: portrait deck and skill orbits */
+.about-pair, .tech-space {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: clamp(18px, 3vw, 54px);
+}
+.about-pair > *, .tech-space > * { min-width: 0 }
+.about-bio:only-child { grid-column: 1 / -1 }
+.photo-stack { width: min(100%, 500px); justify-self: center; position: relative }
+.photo-stack:has(.photo-deck:empty), .photo-deck:has(:only-child) + .photo-controls { display: none }
+.photo-deck {
+  position: relative;
+  width: 63%;
+  margin: 6% auto;
+  aspect-ratio: 4 / 5;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.photo-deck img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 3px solid var(--line-strong);
+  background: var(--panel-strong);
+  border-radius: 7%;
+  box-shadow: 0 14px 35px #03061735;
+  opacity: 0;
+  transform: scale(.72);
+  pointer-events: none;
+}
+.photo-deck img[data-slot="left"], .photo-deck img[data-slot="right"] {
+  opacity: .78;
+  z-index: 1;
+  transform: translateX(-26%) rotate(-11deg) scale(.84);
+}
+.photo-deck img[data-slot="right"] { transform: translateX(26%) rotate(11deg) scale(.84) }
+.photo-deck img[data-slot="front"], .photo-deck:not(.ready) img:first-child {
+  opacity: 1;
+  z-index: 2;
+  transform: none;
+  border-color: #f1f4ffbf;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-deck.ready img {
+    transition: transform .75s cubic-bezier(.22,1.28,.32,1), opacity .45s;
+  }
+}
+.photo-controls { display: flex; justify-content: center; align-items: center; gap: 8px }
+.photo-controls button, #about .motion-toggle {
+  border-radius: 100px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line-strong);
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 20px;
+}
+#about .motion-toggle { font: 600 13px Inter,sans-serif; min-width: 78px }
+.photo-count { font: 13px Consolas,monospace; color: var(--muted); white-space: nowrap }
+.photo-controls button:hover, #about .motion-toggle:hover { border-color: var(--accent) }
+.tech-space {
+  --ring-a: #77ddff;
+  --ring-b: #c4a1ff;
+  --ring-c: #ffbf92;
+  grid-template-columns: 1.55fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  padding: clamp(22px, 3vw, 48px);
+}
+.light-mode .tech-space { --ring-a: #006c98; --ring-b: #6341a5; --ring-c: #a1431b }
+.orbit-key h3 { font-size: clamp(26px, 2.5vw, 40px); text-wrap: balance }
+.orbit-key dl { margin: 22px 0 }
+.orbit-key dt { font-weight: 600; margin-top: 14px; color: var(--ring-a) }
+.orbit-key dt:nth-of-type(2) { color: var(--ring-b) }
+.orbit-key dt:nth-of-type(3) { color: var(--ring-c) }
+.orbit-key dd { margin: 3px 0; color: var(--muted); font-size: 14px }
+.orbit-panel {
+  position: relative;
+  background: radial-gradient(ellipse, #8363ff25, transparent 68%);
+  isolation: isolate;
+}
+.orbit-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .4;
+  background: radial-gradient(circle, var(--muted) .8px, transparent 1px) 0 0/67px 47px,
+              radial-gradient(circle, var(--accent) .6px, transparent 1px) 13px 9px/43px 73px;
+  mask-image: radial-gradient(ellipse, black 30%, transparent 75%);
+}
+.skill-orbits { position: relative; aspect-ratio: 4/3; container-type: inline-size }
+.skill-orbits svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.skill-orbits ellipse {
+  fill: none;
+  stroke: var(--ring-a);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: .52;
+}
+.skill-orbits ellipse:nth-child(2) { stroke: var(--ring-b); transition-delay: .45s }
+.skill-orbits ellipse:nth-child(3) { stroke: var(--ring-c); transition-delay: .9s }
+.skill-orbits.entered ellipse { stroke-dashoffset: 0; transition-duration: .65s }
+.gravity-core, .orbit-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.gravity-core {
+  width: 19%;
+  background: conic-gradient(#ffe4cb, #8772ff, #13162c, #76cbff, #ffe4cb);
+  box-shadow: 0 0 8px #ffe1ca, 0 0 28px #ad86ffbf, 0 0 55px #6e5ffd70;
+  animation: core-spin 32s linear infinite paused;
+}
+.gravity-core::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: inherit;
+  background: #03040c;
+  box-shadow: inset -3px 4px 9px #9977ffaa;
+}
+.gravity-core::after {
+  content: "";
+  position: absolute;
+  inset: 39% -26%;
+  border-radius: 50%;
+  border-bottom: 3px solid #ffe6ce;
+  filter: drop-shadow(0 0 4px #ff9769);
+}
+@keyframes core-spin { to { transform: rotate(1turn) } }
+.orbit-icon {
+  width: clamp(26px, 7.6cqw, 52px);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: #f2f5ff;
+  box-shadow: 0 0 0 2px var(--line-strong), 0 4px 14px #0003;
+  opacity: 0;
+}
+.orbit-icon img { width: 62%; height: 62%; object-fit: contain }
+.entered .orbit-icon { opacity: var(--depth); transition: opacity .35s }
+.orbit-icon:is(:hover,:focus-visible,[aria-pressed="true"]) {
+  opacity: 1;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  z-index: 3;
+}
+.orbit-label {
+  text-align: center;
+  margin-top: 14px;
+  min-height: 3em;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+@media (max-width: 960px) {
+  .about-pair, .tech-space { grid-template-columns: minmax(0,1fr) }
+  .photo-stack { max-width: 410px }
+  .orbit-panel { width: min(100%, 560px); justify-self: center }
+  .orbit-key { display: contents }
+  .orbit-key h3 { grid-row: 1 }
+  .orbit-key dl, .orbit-key dt:first-child { margin: 0 }
+  #about .orbit-key .motion-toggle { justify-self: start }
+}
+@media (max-width: 540px) {
+  .tech-space { padding: 22px 14px }
+  .photo-deck.ready img { transition-duration: .5s }
+  .photo-controls { gap: 5px }
+  .orbit-label { font-size: 12px }
+  .skill-orbits ellipse { stroke-width: 2.4 }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .motion-toggle { display: none }
+}

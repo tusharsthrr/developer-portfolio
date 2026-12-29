@@ -714,3 +714,170 @@ initRoleSwitcher();
 initScrollProgress();
 updatePause();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+// About motion is independent of the hero canvas and certificate carousel.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const small = matchMedia('(max-width: 680px)');
+
+  function controlMotion(root, subject, update) {
+    const toggle = root.querySelector('.motion-toggle');
+    let visible = false, paused = false, hovered = false;
+    function sync() {
+      const active = visible && !document.hidden && !paused && !hovered &&
+        !root.querySelector(':focus:not(.motion-toggle)') && !reduced.matches;
+      toggle.textContent = paused ? 'Play' : 'Pause';
+      toggle.setAttribute('aria-label', toggle.textContent + ' ' + subject);
+      update(active, visible);
+    }
+    toggle.addEventListener('click', () => { paused = !paused; sync(); });
+    root.addEventListener('pointerenter', event => {
+      hovered = event.pointerType === 'mouse';
+      sync();
+    });
+    root.addEventListener('pointerleave', () => { hovered = false; sync(); });
+    root.addEventListener('focusin', sync);
+    root.addEventListener('focusout', () => queueMicrotask(sync));
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(root.querySelector('.skill-orbits') || root);
+    sync();
+  }
+
+  function initPhotos(stack) {
+    const deck = stack.querySelector('.photo-deck');
+    const photos = [...deck.querySelectorAll('img')];
+    const count = photos.length;
+    if (!count) return stack.remove();
+    if (count === 1) return stack.querySelector('.photo-controls').remove();
+    const [previous, next] = stack.querySelectorAll('button');
+    const counter = stack.querySelector('.photo-count');
+    let current = 0, timer, start;
+    function move(step) {
+      current = (current + step + count) % count;
+      photos.forEach((photo, i) => {
+        const offset = (i - current + count) % count;
+        photo.dataset.slot = offset === 0 ? 'front' : offset === 1 ? 'right' :
+          offset === count - 1 ? 'left' : 'hidden';
+        photo.setAttribute('aria-hidden', String(offset !== 0));
+      });
+      counter.textContent = (current + 1) + ' / ' + count;
+    }
+    move(0);
+    deck.classList.add('ready');
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    stack.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        move(event.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+    deck.addEventListener('pointerdown', event => {
+      if (!event.isPrimary) return;
+      deck.setPointerCapture(event.pointerId);
+      start = event;
+    });
+    deck.addEventListener('pointercancel', () => { start = null; });
+    deck.addEventListener('pointerup', event => {
+      if (!start || start.pointerId !== event.pointerId) return;
+      const dx = event.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(35, Math.abs(event.clientY - start.clientY))) move(dx < 0 ? 1 : -1);
+      start = null;
+    });
+    controlMotion(stack, 'photo rotation', active => {
+      clearInterval(timer);
+      counter.setAttribute('aria-live', active ? 'off' : 'polite');
+      if (active) timer = setInterval(() => move(1), 3100);
+    });
+  }
+
+  function initOrbits(space) {
+    const stage = space.querySelector('.skill-orbits');
+    const core = stage.querySelector('.gravity-core');
+    const label = space.querySelector('.orbit-label');
+    const list = space.querySelector('dl');
+    const groups = [
+      ['Frontend', ['html5','css3','javascript','react','flutter'], 36],
+      ['Backend & Databases', ['java','python','nodejs','django','mysql','postgresql','mongodb'], -55],
+      ['Tools', ['git','github','vscode','figma','docker'], 72]
+    ];
+    const skills = new Map();
+    document.querySelectorAll('#skills .skill-node img').forEach(img => {
+      skills.set(img.src.split('/').pop().split('.')[0], img);
+    });
+    const nodes = [];
+    let selected;
+    function select(button) {
+      selected?.setAttribute('aria-pressed', 'false');
+      selected = button;
+      button.setAttribute('aria-pressed', 'true');
+      label.textContent = button.getAttribute('aria-label');
+    }
+    stage.querySelectorAll('ellipse').forEach((ring, index) => {
+      const [category, keys, period] = groups[index];
+      const icons = keys.map(key => skills.get(key)).filter(Boolean);
+      const names = icons.map(img => img.nextElementSibling.textContent.trim());
+      const title = document.createElement('dt');
+      const text = document.createElement('dd');
+      title.textContent = category;
+      text.textContent = names.join(' · ');
+      list.append(title, text);
+      const matrix = ring.transform.baseVal.getItem(0).matrix;
+      icons.forEach((img, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'orbit-icon';
+        button.setAttribute('aria-label', names[i] + ' · ' + category);
+        button.setAttribute('aria-pressed', 'false');
+        button.append(img.cloneNode());
+        stage.append(button);
+        for (const event of ['pointerenter','focus','click']) button.addEventListener(event, () => select(button));
+        nodes.push({button, matrix, period, rx: ring.rx.baseVal.value, ry: ring.ry.baseVal.value,
+          phase: i * 2 * Math.PI / icons.length + index * 1.2});
+      });
+    });
+    if (!nodes.length) return space.remove();
+    select(nodes[0].button);
+    let elapsed = 0, frame, last = 0;
+    function draw() {
+      for (const node of nodes) {
+        const {button, matrix, period, rx, ry, phase} = node;
+        const angle = phase + elapsed * 2 * Math.PI / period;
+        const depth = Math.sin(angle);
+        const x = rx * Math.cos(angle), y = ry * depth;
+        const dx = (matrix.a * x + matrix.c * y) / 6.4;
+        const dy = (matrix.b * x + matrix.d * y) / 6.4;
+        button.style.transform = 'translate(' + dx + 'cqw,' + dy + 'cqw) scale(' + (.93 + depth * .07) + ')';
+        button.style.setProperty('--depth', .82 + depth * .18);
+      }
+    }
+    function tick(now) {
+      if (!last) last = now;
+      const delta = now - last;
+      if (delta >= (small.matches ? 40 : 16)) {
+        elapsed += Math.min(delta, 100) / 1000;
+        last = now;
+        draw();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    draw();
+    controlMotion(space, 'skill orbits', (active, visible) => {
+      cancelAnimationFrame(frame);
+      if (visible) stage.classList.add('entered');
+      core.style.animationPlayState = active ? 'running' : 'paused';
+      if (active) {
+        last = 0;
+        frame = requestAnimationFrame(tick);
+      }
+    });
+  }
+
+  const stack = document.querySelector('#about .photo-stack');
+  const space = document.querySelector('#about .tech-space');
+  if (stack) initPhotos(stack);
+  if (space) initOrbits(space);
+})();
