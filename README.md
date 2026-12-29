@@ -80,9 +80,8 @@ developer-portfolio/
 
 <p align="center">
 
-> Add a screenshot of your homepage here after uploading it.
+<img width="1897" height="866" alt="preview" src="https://github.com/user-attachments/assets/c19d4a9d-d431-44ad-bfa8-8f8b52c08656" />
 
-<img src="assets/preview.png" width="100%" alt="Portfolio Preview"/>
 
 </p>
 
