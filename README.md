@@ -1,89 +1,39 @@
-<div align="center">
 
-# 🌐 Developer Portfolio
 
-### BCA Student • Full Stack Developer in Progress
 
-A modern, responsive and glassmorphism-inspired developer portfolio built with HTML, CSS and JavaScript.
+<img width="800" height="300" alt="StargazerVideo-1798551168785370689627-ezgif com-optimize (1)" src="https://github.com/user-attachments/assets/2ea1ff3b-d24b-40b9-ace1-5fbad8a418aa" />
 
-<p>
-  <a href="https://tusharsthrr.netlify.app">
-    <img src="https://img.shields.io/badge/🌍_Live_Demo-Visit_Portfolio-38BDF8?style=for-the-badge" />
-  </a>
-  <a href="https://github.com/tusharsthrr/developer-portfolio">
-    <img src="https://img.shields.io/badge/💻_Source_Code-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</p>
+# Tushar Kumar Suthar
 
-</div>
+![Typing introduction](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=777FE8&width=600&lines=BCA+Student;Aspiring+Full+Stack+Developer;UI%2FUX+Enthusiast)
 
----
 
-# 📖 About
+**Developer Portfolio** · BCA Student · Aspiring Full Stack Developer
 
-Welcome to my personal portfolio repository.
+A responsive portfolio for projects, skills, achievements and a journey in web development.
 
-This project represents my journey as a **BCA Student** and an **aspiring Full Stack Developer**. It showcases my skills, projects, achievements and passion for creating modern, responsive and user-friendly web experiences.
 
-The portfolio is designed with a clean interface, smooth animations and a glassmorphism-inspired aesthetic to provide an engaging browsing experience across all devices.
+[![Live Portfolio](https://img.shields.io/badge/LIVE-PORTFOLIO-535AC6?style=for-the-badge&logo=netlify&logoColor=white)](https://tusharsthrr.netlify.app) [![GitHub](https://img.shields.io/badge/VIEW-SOURCE-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tusharsthrr/developer-portfolio)
 
----
+## ✦ The experience
 
-# ✨ Features
+Glassmorphism-inspired design, smooth animation and a responsive layout.
 
-- Modern UI Design
-- Glassmorphism Interface
-- Fully Responsive Layout
-- Smooth Scroll Animations
-- Interactive Components
-- Dark Theme
-- Resume Download
-- Contact Form
-- Project Showcase
-- Mobile Optimized
-- Performance Optimized
+| Design & motion | Explore & connect |
+| :--- | :--- |
+| Modern UI & smooth scrolling | Projects, skills & achievements |
+| Desktop & mobile layouts | Resume download & contact form |
 
----
+## ◇ Built with
 
-# 🛠 Tech Stack
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black) ![Figma](https://img.shields.io/badge/Figma-5B5FC7?style=for-the-badge&logo=figma&logoColor=white) ![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
 
-| Category | Technologies |
-|-----------|--------------|
-| Frontend | HTML5, CSS3, JavaScript |
-| Design | Figma |
-| Tools | Git, GitHub, VS Code |
-| Deployment | Netlify |
-
----
-
-# 📂 Folder Structure
-
-```text
-developer-portfolio/
-│
-├── assets/
-│   ├── images/
-│   ├── icons/
-│   ├── resume/
-│   └── preview.png
-│
-├── index.html
-├── style.css
-├── script.js
-├── README.md
-└── .gitignore
-```
-
----
-
-# 📸 Preview
-
-<p align="center">
+## 📸 Preview
 
 <img width="1897" height="866" alt="preview" src="https://github.com/user-attachments/assets/c19d4a9d-d431-44ad-bfa8-8f8b52c08656" />
 
 
-</p>
+
 
 ---
 
@@ -126,40 +76,13 @@ Launch using Live Server or open `index.html` in your browser.
 
 ---
 
-# 👨‍💻 Author
+## ◇ Connect
 
-## Tushar Kumar Suthar
+**Tushar Kumar Suthar** · BCA Student · Full Stack Developer in Progress
 
-🎓 BCA Student
-
-💻 Full Stack Developer in Progress
-
-🌍 Portfolio
-
-https://tusharsthrr.netlify.app
-
-🐙 GitHub
-
-https://github.com/tusharsthrr
-
-💼 LinkedIn
-
-https://www.linkedin.com/in/tusharsthrr
-
-✉️ Email
-
-buildwithtushaar@gmail.com
-
-🐦 X
-
-https://x.com/tusharsthrr
+[Portfolio](https://tusharsthrr.netlify.app) · [GitHub](https://github.com/tusharsthrr) · [LinkedIn](https://www.linkedin.com/in/tusharsthrr) ·
+[Instagram](https://www.instagram.com/tusharsthrr) · [X](https://x.com/tusharsthrr) · [Email](mailto:buildwithtushaar@gmail.com)
 
 ---
 
-<div align="center">
-
-### ⭐ If you found this project interesting, consider giving it a Star.
-
-Building modern web experiences, one project at a time.
-
-</div>
+⭐ If you found this project interesting, consider giving it a star.
