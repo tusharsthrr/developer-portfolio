@@ -1,10 +1,10 @@
 const prefix = 'tushar-portfolio-cache-';
-const cacheName = prefix + 'v17';
+const cacheName = prefix + 'v18';
 const core = [
   './', './index.html', './style.min.css', './script.min.js', './404.html',
   './task-manager.html', './assets/fonts/fonts.css', './assets/fonts/inter.woff2',
   './assets/fonts/sora.woff2', './assets/images/avatar.webp', './assets/images/orbit.webp', './assets/images/orbit-mobile.webp',
-  './assets/images/ultron-logo.jpg', './assets/images/earth-surface.webp',
+  './assets/images/ryxenai.svg', './assets/images/ryxenai-preview.webp', './assets/images/earth-surface.webp',
   './assets/images/task-manager.webp', './cert-python-automation.webp', './screenshot-drive-1.webp', './assets/vendor/email.min.js', './assets/images/tusharpfp-small.webp', './assets/images/tusharpfp.webp'
 ];
 
