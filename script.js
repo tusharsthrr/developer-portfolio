@@ -721,28 +721,44 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
 
   function controlMotion(root, subject, update) {
     const toggle = root.querySelector('.motion-toggle');
-    let visible = false, paused = false, hovered = false;
+    let visible = false, entered = false, paused = false, hovered = false, touching = false;
     function sync() {
       const active = visible && !document.hidden && !paused && !hovered &&
-        !root.querySelector(':focus:not(.motion-toggle)') && !reduced.matches;
+        !touching && !root.querySelector(':focus-visible:not(.motion-toggle)') && !reduced.matches;
       toggle.textContent = paused ? 'Play' : 'Pause';
       toggle.setAttribute('aria-label', toggle.textContent + ' ' + subject);
-      update(active, visible);
+      update(active, entered);
     }
     toggle.addEventListener('click', () => { paused = !paused; sync(); });
-    root.addEventListener('pointerenter', event => {
+    const surface = root.querySelector('.photo-deck, .skill-orbits');
+    surface.addEventListener('pointerenter', event => {
       hovered = event.pointerType === 'mouse';
       sync();
     });
-    root.addEventListener('pointerleave', () => { hovered = false; sync(); });
+    surface.addEventListener('pointerleave', () => { hovered = false; sync(); });
+    // Hold autoplay during a press, then give each manual move a full interval.
+    root.addEventListener('pointerdown', event => {
+      if (!event.isPrimary) return;
+      touching = true;
+      sync();
+    });
+    function release(event) {
+      if (!event.isPrimary || !touching) return;
+      touching = false;
+      sync();
+    }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
     root.addEventListener('focusin', sync);
     root.addEventListener('focusout', () => queueMicrotask(sync));
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', sync);
-    new IntersectionObserver(([entry]) => {
+    new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
       visible = entry.isIntersecting;
+      if (entry.intersectionRatio >= .4) entered = true;
       sync();
-    }).observe(root.querySelector('.skill-orbits') || root);
+    }, { threshold: [0, .4] }).observe(root.querySelector('.skill-orbits') || root);
     sync();
   }
 
@@ -752,7 +768,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
     const count = photos.length;
     if (!count) return stack.remove();
     if (count === 1) return stack.querySelector('.photo-controls').remove();
-    const [previous, next] = stack.querySelectorAll('button');
+    const previous = stack.querySelector('[aria-label="Previous photo"]');
+    const next = stack.querySelector('[aria-label="Next photo"]');
     const counter = stack.querySelector('.photo-count');
     let current = 0, timer, start;
     function move(step) {
@@ -794,30 +811,84 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
     });
   }
 
+  // Project the equirectangular texture onto a sphere once, then rotate by
+  // changing the sampled longitude. Both worlds share the UV lookup table.
+  async function globeRenderer(stage) {
+    const map = new Image();
+    map.src = 'assets/images/earth-surface.webp';
+    await map.decode();
+    const size = small.matches ? 192 : 384;
+    const width = size * 4;
+    const texture = document.createElement('canvas');
+    texture.width = width;
+    texture.height = width / 2;
+    const source = texture.getContext('2d');
+    source.drawImage(map, 0, 0, width, width / 2);
+    const pixels = source.getImageData(0, 0, width, width / 2).data;
+    const light = new Uint8Array(pixels.length / 4);
+    for (let i = 0; i < light.length; i++) {
+      light[i] = (pixels[i*4] + pixels[i*4+1] * 2 + pixels[i*4+2]) / 4;
+    }
+    const longitude = new Uint16Array(size * size);
+    const row = new Uint32Array(size * size);
+    for (let y = 0; y < size; y++) {
+      const v = (2*y + 1) / size - 1;
+      const radius = Math.sqrt(1 - v*v);
+      const latitude = Math.floor((.5 + Math.asin(v) / Math.PI) * width / 2);
+      for (let x = 0; x < size; x++) {
+        const u = ((2*x + 1) / size - 1) / radius;
+        const i = y * size + x;
+        if (Math.abs(u) > 1) continue;
+        longitude[i] = (.5 + Math.asin(u) / (2*Math.PI)) * width;
+        row[i] = latitude * width;
+      }
+    }
+    const worlds = [...stage.querySelectorAll('canvas')].map((canvas, index) => {
+      canvas.width = canvas.height = size;
+      const context = canvas.getContext('2d');
+      const image = context.createImageData(size, size);
+      const palette = new Uint8ClampedArray(256 * 4);
+      for (let i = 0; i < 256; i++) {
+        const color = index ? [i*1.7, i*.96-11, i*.73-8] : [i*1.04-20, i*1.32, i*1.45+38];
+        palette.set([...color, 255], i*4);
+      }
+      const shades = new Uint32Array(palette.buffer);
+      const frame = new Uint32Array(image.data.buffer);
+      let previous;
+      return time => {
+        const turns = index ? .06 - time/188 : -.26 + time/156;
+        const offset = Math.floor((turns % 1 + 1) * width);
+        if (offset === previous) return;
+        previous = offset;
+        for (let i = 0; i < frame.length; i++) {
+          if (longitude[i]) frame[i] = shades[light[row[i] + (longitude[i] + offset) % width]];
+        }
+        context.putImageData(image, 0, 0);
+      };
+    });
+    return time => worlds.forEach(render => render(time));
+  }
+
   function initOrbits(space) {
     const stage = space.querySelector('.skill-orbits');
-    const core = stage.querySelector('.gravity-core');
     const label = space.querySelector('.orbit-label');
     const list = space.querySelector('dl');
     const groups = [
-      ['Frontend', ['html5','css3','javascript','react','flutter'], 36],
-      ['Backend & Databases', ['java','python','nodejs','django','mysql','postgresql','mongodb'], -55],
-      ['Tools', ['git','github','vscode','figma','docker'], 72]
+      ['Frontend', ['html5','css3','javascript','react','flutter']],
+      ['Backend & Databases', ['java','python','nodejs','django','mysql','postgresql','mongodb']],
+      ['Tools', ['git','github','vscode','figma','docker']]
     ];
     const skills = new Map();
     document.querySelectorAll('#skills .skill-node img').forEach(img => {
       skills.set(img.src.split('/').pop().split('.')[0], img);
     });
-    const nodes = [];
-    let selected;
-    function select(button) {
-      selected?.setAttribute('aria-pressed', 'false');
-      selected = button;
-      button.setAttribute('aria-pressed', 'true');
-      label.textContent = button.getAttribute('aria-label');
-    }
-    stage.querySelectorAll('ellipse').forEach((ring, index) => {
-      const [category, keys, period] = groups[index];
+    const paths = [...stage.querySelectorAll('ellipse')].map(ring => ({
+      matrix: ring.transform.baseVal.getItem(0).matrix,
+      rx: ring.rx.baseVal.value, ry: ring.ry.baseVal.value,
+      period: Number(ring.dataset.period), buttons: []
+    }));
+    let total = 0;
+    for (const [category, keys] of groups) {
       const icons = keys.map(key => skills.get(key)).filter(Boolean);
       const names = icons.map(img => img.nextElementSibling.textContent.trim());
       const title = document.createElement('dt');
@@ -825,33 +896,34 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
       title.textContent = category;
       text.textContent = names.join(' · ');
       list.append(title, text);
-      const matrix = ring.transform.baseVal.getItem(0).matrix;
       icons.forEach((img, i) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'orbit-icon';
-        button.setAttribute('aria-label', names[i] + ' · ' + category);
-        button.setAttribute('aria-pressed', 'false');
+        const name = names[i] + ' · ' + category;
+        button.setAttribute('aria-label', name);
         button.append(img.cloneNode());
         stage.append(button);
-        for (const event of ['pointerenter','focus','click']) button.addEventListener(event, () => select(button));
-        nodes.push({button, matrix, period, rx: ring.rx.baseVal.value, ry: ring.ry.baseVal.value,
-          phase: i * 2 * Math.PI / icons.length + index * 1.2});
+        const describe = () => { label.textContent = name; };
+        for (const event of ['pointerenter','focus','click']) button.addEventListener(event, describe);
+        if (!total) describe();
+        paths[total++ % paths.length].buttons.push(button);
       });
-    });
-    if (!nodes.length) return space.remove();
-    select(nodes[0].button);
-    let elapsed = 0, frame, last = 0;
+    }
+    if (!total) return space.remove();
+    let elapsed = 0, frame, last = 0, renderPlanets, started = false;
     function draw() {
-      for (const node of nodes) {
-        const {button, matrix, period, rx, ry, phase} = node;
-        const angle = phase + elapsed * 2 * Math.PI / period;
-        const depth = Math.sin(angle);
-        const x = rx * Math.cos(angle), y = ry * depth;
-        const dx = (matrix.a * x + matrix.c * y) / 6.4;
-        const dy = (matrix.b * x + matrix.d * y) / 6.4;
-        button.style.transform = 'translate(' + dx + 'cqw,' + dy + 'cqw) scale(' + (.93 + depth * .07) + ')';
-        button.style.setProperty('--depth', .82 + depth * .18);
+      renderPlanets?.(elapsed);
+      for (const {matrix, rx, ry, period, buttons} of paths) {
+        buttons.forEach((button, i) => {
+          const angle = (i / buttons.length + elapsed / period) * 2 * Math.PI;
+          const depth = Math.sin(angle);
+          const x = rx * Math.cos(angle), y = ry * depth;
+          const dx = (matrix.a * x + matrix.c * y) / 6.4;
+          const dy = (matrix.b * x + matrix.d * y) / 6.4;
+          button.style.transform = 'translate(' + dx + 'cqw,' + dy + 'cqw) scale(' + (.94 + depth * .06) + ')';
+          button.style.setProperty('--depth', .83 + depth * .17);
+        });
       }
     }
     function tick(now) {
@@ -865,10 +937,18 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
       frame = requestAnimationFrame(tick);
     }
     draw();
-    controlMotion(space, 'skill orbits', (active, visible) => {
+    controlMotion(space, 'skill orbits', (active, entered) => {
       cancelAnimationFrame(frame);
-      if (visible) stage.classList.add('entered');
-      core.style.animationPlayState = active ? 'running' : 'paused';
+      if (!entered) return;
+      if (!started) {
+        started = true;
+        globeRenderer(stage).then(render => {
+          renderPlanets = render;
+          draw();
+          stage.classList.add('entered');
+        });
+      }
+      stage.classList.toggle('running', active);
       if (active) {
         last = 0;
         frame = requestAnimationFrame(tick);
