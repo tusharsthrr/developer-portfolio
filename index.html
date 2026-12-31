@@ -15,7 +15,7 @@
   <link rel="preload" href="assets/images/orbit.webp" media="(min-width:961px)" as="image" fetchpriority="high">
   <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <noscript><style>.intro,.certificate-img[data-image] {display:none}</style></noscript>
+  <noscript><style>.certificate-img[data-image] {display:none}</style></noscript>
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -58,19 +58,13 @@
 </head>
 
 <body class="is-loaded">
-  <div class="intro" aria-hidden="true">
-    <div class="intro-copy">
-      <div class="intro-name"><span>TUSHAR</span> <span>KUMAR</span> <span>SUTHAR</span></div>
-      <p>Hey, glad you're here. Welcome to my digital universe.</p>
-    </div>
-  </div>
   <a class="skip-link" href="#home">Skip to main content</a>
 
   <!-- Top Scroll Progress Indicator -->
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Floating Scroll-to-Top Button -->
-  <a href="#home" class="fixed-pfp magnetic" aria-label="Scroll to top">
+  <a href="#home" class="fixed-pfp" aria-label="Scroll to top">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
@@ -166,13 +160,13 @@
 
         <div class="hero-role-wrapper">
           <span class="role-prefix mono-tag">&gt;_</span>
-          <span class="role-switcher">
+          <button type="button" class="role-switcher" title="Show next role">
             <span class="role-item active">Frontend Developer</span>
             <span class="role-item">Creative Coder</span>
             <span class="role-item">UI/UX Enthusiast</span>
             <span class="role-item">AI Explorer</span>
             <span class="role-item">Lifelong Learner</span>
-          </span>
+          </button>
         </div>
 
         <div class="hero-actions">
@@ -184,7 +178,7 @@
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
-          <a class="button glass magnetic" href="assets/resume/Tushar_Kumar_Suthar_Resume.pdf" target="_blank"
+          <a class="button glass" href="assets/resume/Tushar_Kumar_Suthar_Resume.pdf" target="_blank"
             rel="noopener noreferrer">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -194,7 +188,7 @@
             </svg>
             <span>Resume PDF</span>
           </a>
-          <a class="button carbon magnetic" href="#contact">Let's Talk</a>
+          <a class="button carbon" href="#contact">Let's Talk</a>
         </div>
       </div>
 
@@ -213,13 +207,13 @@
             </div>
           </div>
 
-          <div class="stats-grid" data-reveal>
+          <div class="stats-grid">
             <div class="stat-item">
-              <strong data-count="12" data-suffix="+">0</strong>
-              <span>Projects Completed</span>
+              <strong data-count="3" aria-label="3">3</strong>
+              <span>Selected Projects</span>
             </div>
             <div class="stat-item">
-              <strong data-count="7" data-suffix="+">0</strong>
+              <strong data-count="7" aria-label="7">7</strong>
               <span>Certifications</span>
             </div>
             <div class="stat-item">
@@ -229,6 +223,40 @@
           </div>
         </div>
       </aside>
+      <script>
+        // Set up before the first paint, independently of the deferred scene script.
+        (() => {
+          const motion = matchMedia('(prefers-reduced-motion: reduce)');
+          if (motion.matches || !window.IntersectionObserver) return;
+          const stats = document.querySelector('.stats-grid');
+          const digits = [...stats.querySelectorAll('[data-count]')];
+          const finish = () => digits.forEach(el => el.textContent = el.dataset.count);
+          let frame;
+          const observer = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio < .5) return;
+            observer.disconnect();
+            let last, progress = 0;
+            function count(now) {
+              // Cap long frames so even a busy first render shows each integer.
+              progress += Math.min(60, now - (last ?? now)) / 840;
+              last = now;
+              for (const el of digits) {
+                const next = String(Math.round(Math.min(progress, 1) * Number(el.dataset.count)));
+                if (next !== el.textContent) el.textContent = next;
+              }
+              if (progress < 1) frame = requestAnimationFrame(count);
+            }
+            frame = requestAnimationFrame(count);
+          }, {threshold:.5});
+          motion.addEventListener('change', () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+            finish();
+          }, {once:true});
+          observer.observe(stats);
+          digits.forEach(el => el.textContent = '0');
+        })();
+      </script>
 
       <!-- Scroll Indicator -->
       <a href="#ryxenai" class="scroll-indicator">
@@ -268,8 +296,11 @@
             <p>I built RyxenAI to bring research and writing into the same workspace as everyday chat.
               Start with a question, dictate a prompt or add a text file. Responses stream into the conversation
               with formatted code, tables and equations.</p>
-            <p>Source research compares passages you provide. The writing agent turns a brief into a plan,
+            <details class="project-details">
+              <summary>Research and writing</summary>
+              <p>Source research compares passages you provide. The writing agent turns a brief into a plan,
               draft and final review. Signed-in users can organize chats and reuse notes in their browser.</p>
+            </details>
           </div>
 
           <div class="ultron-tech-tags">
@@ -285,7 +316,7 @@
       </div>
 
       <div class="ultron-actions">
-        <a class="button primary magnetic" href="https://ryxenai.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <a class="button primary" href="https://ryxenai.netlify.app/" target="_blank" rel="noopener noreferrer">
           <span>Launch RyxenAI</span>
           <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -293,7 +324,7 @@
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </a>
-        <a class="button glass magnetic" href="https://github.com/tusharsthrr/RyxenAI" target="_blank" rel="noopener noreferrer"
+        <a class="button glass" href="https://github.com/tusharsthrr/RyxenAI" target="_blank" rel="noopener noreferrer"
           aria-label="View Source Code">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
@@ -311,6 +342,30 @@
           <h3 id="task-title">Task Manager</h3>
           <p>Set priorities and due dates. Tasks stay in this browser after a refresh.</p>
           <a class="button glass" href="task-manager.html">Try Live</a>
+          <details class="project-details">
+            <summary>Task filters</summary>
+            <p>Switch between All, Active and Completed to review what’s left. Mark a task complete to update the count.</p>
+          </details>
+        </div>
+      </article>
+
+      <article id="varun-auto-service" class="task-project ultron-preview-card" aria-labelledby="varun-title"
+        style="scroll-margin-top: 140px" data-reveal>
+        <img class="work-image" src="assets/images/varun-auto-service.webp" width="1440" height="900"
+          loading="lazy" decoding="async" alt="Varun Auto Service homepage with a two-wheeler engine and shop contact buttons">
+        <div class="ultron-description">
+          <h3 id="varun-title">Varun Auto Service / Auto Key Shop</h3>
+          <p>A responsive website for a two-wheeler service and auto-key shop in Sirohi.</p>
+          <details class="project-details">
+            <summary>Mobile features</summary>
+            <p>Customers can browse
+            service cards and workshop photos, then tap to call, message on WhatsApp or get directions on mobile.</p>
+          </details>
+          <div class="ultron-tech-tags">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">Vanilla JavaScript</span>
+          </div>
         </div>
       </article>
     </section>
@@ -662,14 +717,13 @@
         </div>
 
         <div class="carousel-navigation-row">
-          <button type="button" class="pause">Pause</button>
-          <button class="carousel-arrow prev magnetic" type="button" aria-label="Previous Certificate">
+          <button class="carousel-arrow prev" type="button" aria-label="Previous Certificate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <path d="m15 18-6-6 6-6"></path>
             </svg>
           </button>
 
-          <button class="carousel-arrow next magnetic" type="button" aria-label="Next Certificate">
+          <button class="carousel-arrow next" type="button" aria-label="Next Certificate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
               <path d="m9 6 6 6-6 6"></path>
             </svg>
@@ -895,7 +949,6 @@
                 <button type="button" aria-label="Previous photo">←</button>
                 <span class="photo-count"></span>
                 <button type="button" aria-label="Next photo">→</button>
-                <button type="button" class="motion-toggle" aria-label="Pause photo rotation">Pause</button>
               </div>
             </div>
           </div>
@@ -929,8 +982,8 @@
                 </svg>
               </span>
               <div class="highlight-info">
-                <strong>12+ Projects</strong>
-                <span>Built &amp; Deployed</span>
+                <strong>3 Selected Projects</strong>
+                <span>Featured in this portfolio</span>
               </div>
             </div>
             <div class="highlight-card">
@@ -944,7 +997,7 @@
                 </svg>
               </span>
               <div class="highlight-info">
-                <strong>7+ Certifications</strong>
+                <strong>7 Certifications</strong>
                 <span>IITB, Samsung, etc.</span>
               </div>
             </div>
@@ -968,21 +1021,43 @@
 
         <article class="tech-space" aria-labelledby="space-title">
           <div class="orbit-panel">
-            <div class="skill-orbits">
-              <svg viewBox="-320 -240 640 480" aria-hidden="true">
-                <ellipse rx="284" ry="191" transform="rotate(-13)" data-period="68"/>
-                <ellipse rx="216" ry="102" transform="rotate(-10)" data-period="-46"/>
-              </svg>
-              <div class="earth" aria-hidden="true"><canvas></canvas></div>
-              <div class="earth ember" aria-hidden="true"><canvas></canvas></div>
-              <div class="seam" aria-hidden="true"></div>
+            <div class="skill-orbits" role="img" aria-label="Two Earth-like worlds meeting along a glowing fracture">
+              <div class="collision" aria-hidden="true">
+                <div class="hemisphere"><canvas class="earth"></canvas></div>
+                <div class="hemisphere far"><canvas class="earth"></canvas></div>
+                <svg class="seam" viewBox="-100 -110 200 220">
+                  <defs>
+                    <radialGradient id="contact-heat">
+                      <stop stop-color="#ffb344" stop-opacity=".97"/>
+                      <stop offset=".28" stop-color="#ff5410" stop-opacity=".7"/>
+                      <stop offset="1" stop-color="#e92100" stop-opacity="0"/>
+                    </radialGradient>
+                    <polyline id="crust" points="0,-104 -1,-95 3,-89 -2,-80 2,-73 -4,-66 1,-62 0,-53 6,-46 -3,-37 1,-32 -5,-21 -2,-13 -6,-7 0,0 4,6 1,13 7,20 2,31 4,38 -3,44 1,51 -5,59 1,68 -2,75 3,82 -1,90 1,98 0,104"/>
+                  </defs>
+                  <g class="fissure">
+                    <ellipse rx="75" ry="107" fill="url(#contact-heat)" opacity=".75"/>
+                    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+                      <use href="#crust" stroke="#ff3100" stroke-width="25" style="filter:blur(10px)"/>
+                      <use href="#crust" stroke="#ff5e12" stroke-width="11" style="filter:blur(3px)"/>
+                      <path stroke="#ff7827" stroke-width="1.8" d="M-3 -37l-14 -4 -5 -10 -13 -5 -9 -11 M-5 -21l14 -4 5 -9 17 -2 7 -6 M1 13l-11 6 -9 -4 -14 12 -10 -1 -12 7 M4 38l11 4 9 -6 13 5 8 -3 M-5 59l-9 5 -2 8 -13 3 M1 -62l10 -6 3 -11 M4 6l15 -6 4 -8 12 2"/>
+                      <use href="#crust" stroke="#ff9927" stroke-width="6"/>
+                      <use href="#crust" stroke="#fff2b9" stroke-width="2.6"/>
+                    </g>
+                  </g>
+                  <g class="sparks" fill="#ffb662">
+                    <circle cx="-16" cy="-106" r="2"/><circle cx="9" cy="-101" r="1.3"/>
+                    <circle cx="-3" cy="-115" r="1.6"/><circle cx="12" cy="106" r="1.7"/>
+                    <circle cx="-8" cy="113" r="1.2"/>
+                  </g>
+                </svg>
+              </div>
             </div>
+            <div class="tech-icons"></div>
             <div class="orbit-label" aria-live="polite"></div>
           </div>
           <div class="orbit-key">
             <h3 id="space-title">The Universe I Build With</h3>
             <dl></dl>
-            <button type="button" class="motion-toggle" aria-label="Pause skill orbits">Pause</button>
           </div>
         </article>
 
@@ -1170,7 +1245,7 @@
               aria-label="Your Message" required></textarea>
           </label>
 
-          <button class="button primary magnetic" type="submit">Send Message</button>
+          <button class="button primary" type="submit">Send Message</button>
 
           <!-- Success Message Container -->
           <div role="status" class="form-success-msg" hidden>
@@ -1193,7 +1268,7 @@
         </form>
 
         <div class="social-links">
-          <a class="social-link magnetic" href="https://www.instagram.com/tusharsthrr?igsh=MTA0ZXZ4Mmk5OHI1cg=="
+          <a class="social-link" href="https://www.instagram.com/tusharsthrr?igsh=MTA0ZXZ4Mmk5OHI1cg=="
             target="_blank" rel="noopener noreferrer">
             <span class="social-icon instagram" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
@@ -1208,7 +1283,7 @@
             </span>
           </a>
 
-          <a class="social-link magnetic"
+          <a class="social-link"
             href="https://www.linkedin.com/in/tusharsthrr?utm_source=share_via&utm_content=profile&utm_medium=member_android"
             target="_blank" rel="noopener noreferrer">
             <span class="social-icon linkedin" aria-hidden="true">
@@ -1223,7 +1298,7 @@
             </span>
           </a>
 
-          <a class="social-link magnetic" href="https://x.com/tusharsthrr" target="_blank" rel="noopener noreferrer"
+          <a class="social-link" href="https://x.com/tusharsthrr" target="_blank" rel="noopener noreferrer"
            >
             <span class="social-icon x" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
@@ -1237,7 +1312,7 @@
             </span>
           </a>
 
-          <a class="social-link magnetic" href="https://github.com/tusharsthrr" target="_blank"
+          <a class="social-link" href="https://github.com/tusharsthrr" target="_blank"
             rel="noopener noreferrer">
             <span class="social-icon github" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
@@ -1256,7 +1331,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Tushar Kumar Suthar. Crafted with 3D precision.</p>
+    <p>&copy; 2026 Tushar Kumar Suthar. All rights reserved.</p>
   </footer>
 
   <script src="assets/vendor/email.min.js" defer></script>

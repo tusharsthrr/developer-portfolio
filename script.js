@@ -19,8 +19,8 @@ const navOverlay = document.querySelector(".nav-overlay");
 const themeToggle = document.querySelector(".theme-toggle");
 const navLinks = [...document.querySelectorAll(".site-nav a")];
 const revealItems = [...document.querySelectorAll("[data-reveal]")];
-const magneticItems = [...document.querySelectorAll(".magnetic")];
-const tiltCards = [...document.querySelectorAll(".tilt-card")];
+const magnetic = document.querySelector(".magnetic");
+const tiltCards = [...document.querySelectorAll(".tilt-card:not(.skills-category-card)")];
 
 const achievementCarousel = document.querySelector(".achievement-carousel-container");
 const achievementSlides = [...document.querySelectorAll(".achievement-slide")];
@@ -33,26 +33,9 @@ const certificateZoomBody = document.querySelector(".certificate-zoom-body");
 const certificateZoomClose = document.querySelector(".certificate-zoom-close");
 
 let activeCertificateIndex = 0;
-let certificateInterval = null;
-let autoplayResumeTimeout = null;
-let isAchievementVisible = false;
-const pause = document.querySelector('.pause');
-let paused = prefersReducedMotion;
 let heroVisible = true;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 body.classList.toggle('motion', !motion.matches);
-const intro = document.querySelector('.intro');
-if (location.hash && location.hash !== '#home' || scrollY > 0 || prefersReducedMotion) intro.remove();
-else {
-  const skip = () => {
-    intro.remove();
-    requestAnimationFrame(syncScene);
-    for (const event of ['pointerdown','keydown','scroll']) window.removeEventListener(event,skip);
-  };
-  intro.addEventListener('animationend', e => { if (e.target === intro) skip(); });
-  for (const event of ['pointerdown','keydown','scroll']) window.addEventListener(event,skip,{passive:true});
-}
-
 function initTiltCards() {
   if (prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
 
@@ -94,12 +77,6 @@ if ("IntersectionObserver" in window) {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-visible");
-      entry.target.querySelectorAll("[data-count]").forEach(counter => {
-        if (!counter.dataset.done) {
-          counter.dataset.done = "true";
-          animateCounter(counter);
-        }
-      });
       revealObserver.unobserve(entry.target);
     });
   }, { threshold: 0 });
@@ -107,47 +84,6 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach(item => revealObserver.observe(item));
 } else {
   revealItems.forEach(item => item.classList.add("is-visible"));
-}
-
-function animateCounter(counter) {
-  const target = Number(counter.dataset.count || 0);
-  const duration = 1400;
-  const start = performance.now();
-  const suffix = counter.dataset.suffix || "";
-
-  if (prefersReducedMotion) {
-    counter.textContent = target + suffix;
-    return;
-  }
-
-  function tick(now) {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    counter.textContent = Math.round(target * eased);
-    if (progress < 1) {
-      window.requestAnimationFrame(tick);
-    } else {
-      counter.textContent = target + suffix;
-    }
-  }
-  window.requestAnimationFrame(tick);
-}
-
-function startCertificateAutoplay() {
-  stopCertificateAutoplay();
-  if (paused || document.hidden || certificateZoom.open || autoplayResumeTimeout) return;
-  if ("IntersectionObserver" in window && !isAchievementVisible) return;
-
-  certificateInterval = window.setInterval(() => {
-    showCertificate(activeCertificateIndex + 1, false);
-  }, 4500);
-}
-
-function stopCertificateAutoplay() {
-  if (certificateInterval) {
-    window.clearInterval(certificateInterval);
-    certificateInterval = null;
-  }
 }
 
 function loadCertificate(slide) {
@@ -165,7 +101,7 @@ if ('IntersectionObserver' in window) {
   preview.observe(achievementCarousel);
 } else loadCertificate(achievementSlides[0]);
 
-function showCertificate(index, resetAutoplay = true) {
+function showCertificate(index) {
   if (!achievementSlides.length) return;
   const prevIndex = activeCertificateIndex;
   const targetIndex = (index + achievementSlides.length) % achievementSlides.length;
@@ -202,29 +138,13 @@ function showCertificate(index, resetAutoplay = true) {
   if (counterLabel) {
     counterLabel.textContent = `${activeCertificateIndex + 1} / ${achievementSlides.length}`;
   }
-  if (resetAutoplay) startCertificateAutoplay();
 }
 
-function triggerManualCertificateChange(direction) {
-  if (!achievementSlides.length) return;
-  stopCertificateAutoplay();
-  if (autoplayResumeTimeout) window.clearTimeout(autoplayResumeTimeout);
-  showCertificate(activeCertificateIndex + direction, false);
-  autoplayResumeTimeout = window.setTimeout(() => { autoplayResumeTimeout = null; startCertificateAutoplay(); }, 6000);
-}
-
-prevArrow?.addEventListener("click", () => triggerManualCertificateChange(-1));
-nextArrow?.addEventListener("click", () => triggerManualCertificateChange(1));
-
-achievementCarousel?.addEventListener("mouseenter", stopCertificateAutoplay);
-achievementCarousel?.addEventListener("mouseleave", () => {
-  startCertificateAutoplay();
-});
-
+prevArrow?.addEventListener("click", () => showCertificate(activeCertificateIndex - 1));
+nextArrow?.addEventListener("click", () => showCertificate(activeCertificateIndex + 1));
 
 document.querySelectorAll(".view-cert-modal-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    stopCertificateAutoplay();
     const image = new Image();
     image.src = btn.dataset.src;
     image.alt = btn.closest('.achievement-slide').querySelector('img').alt;
@@ -236,7 +156,6 @@ document.querySelectorAll(".view-cert-modal-btn").forEach(btn => {
 function closeCertificateZoom() { certificateZoom.close(); }
 certificateZoom.addEventListener("close", () => {
   certificateZoomBody.replaceChildren();
-  startCertificateAutoplay();
 });
 certificateZoomClose?.addEventListener("click", closeCertificateZoom);
 certificateZoom?.addEventListener("click", e => {
@@ -251,7 +170,7 @@ achievementCarousel?.addEventListener("touchstart", e => {
 achievementCarousel?.addEventListener("touchend", e => {
   if (Math.abs(touchStartY - e.changedTouches[0].screenY) > 55) return;
   const diff = touchStartX - e.changedTouches[0].screenX;
-  if (Math.abs(diff) > 50) triggerManualCertificateChange(diff > 0 ? 1 : -1);
+  if (Math.abs(diff) > 50) showCertificate(activeCertificateIndex + (diff > 0 ? 1 : -1));
 }, { passive: true });
 
 // =========================================================================
@@ -322,73 +241,130 @@ document.addEventListener('keydown', e => {
 document.addEventListener('focusin',e => {
   if (!e.target.closest('.site-header')) closeMenu();
 });
-if (!prefersReducedMotion && !window.matchMedia("(pointer: coarse)").matches) {
-  magneticItems.forEach(item => {
-    item.addEventListener("mousemove", e => {
-      if (prefersReducedMotion) return;
-      const rect = item.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      item.style.transform = `translate(${x * 0.04}px, ${y * 0.08}px)`;
-    });
-    item.addEventListener("mouseleave", () => {
-      item.style.transform = "";
-    });
+const desktopPointer = matchMedia('(min-width:961px) and (hover:hover) and (pointer:fine)');
+magnetic.addEventListener('pointermove', event => {
+  if (prefersReducedMotion || !desktopPointer.matches || event.pointerType !== 'mouse') return;
+  const rect = magnetic.getBoundingClientRect();
+  magnetic.style.setProperty('--pull-x', (event.clientX - rect.left - rect.width / 2) * .05 + 'px');
+  magnetic.style.setProperty('--pull-y', (event.clientY - rect.top - rect.height / 2) * .1 + 'px');
+});
+function resetPull() {
+  magnetic.style.removeProperty('--pull-x');
+  magnetic.style.removeProperty('--pull-y');
+}
+magnetic.addEventListener('pointerleave', resetPull);
+magnetic.addEventListener('pointercancel', resetPull);
+magnetic.addEventListener('focus', resetPull);
+desktopPointer.addEventListener('change', resetPull);
+window.addEventListener('blur', resetPull);
+motion.addEventListener('change', resetPull);
+
+const sections = [...document.querySelectorAll('main > section[id]')].map(section => ({
+  section, link: navLinks.find(link => link.hash === '#' + section.id)
+}));
+const indicator = document.createElement('span');
+indicator.className = 'nav-indicator';
+indicator.setAttribute('aria-hidden', 'true');
+nav.append(indicator);
+let currentLink;
+function alignIndicator() {
+  if (!currentLink) return;
+  const x = currentLink.offsetLeft + currentLink.offsetWidth / 2 - 14;
+  const y = currentLink.offsetTop + currentLink.offsetHeight - 5;
+  indicator.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+}
+function updateSection(atBottom) {
+  const active = atBottom ? sections.at(-1) :
+    sections.findLast(({section}) => section.getBoundingClientRect().top <= innerHeight * .32) || sections[0];
+  if (active.link === currentLink) return;
+  currentLink = active.link;
+  indicator.hidden = !currentLink;
+  for (const link of navLinks) {
+    link.classList.toggle('is-active', link === currentLink);
+    if (link === currentLink) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  alignIndicator();
+}
+const navResize = new ResizeObserver(alignIndicator);
+navResize.observe(nav);
+navLinks.forEach(link => navResize.observe(link));
+
+const roleSwitcher = document.querySelector('.role-switcher');
+roleSwitcher.addEventListener('click', () => {
+  const current = roleSwitcher.querySelector('.active');
+  current.classList.remove('active');
+  (current.nextElementSibling || roleSwitcher.firstElementChild).classList.add('active');
+});
+
+// A numeric destination lets the browser reverse a running transition, including
+// when switching directly between two skills with different line counts.
+function makePanel(content, id) {
+  const panel = document.createElement('div');
+  panel.id = id;
+  panel.className = 'detail-panel';
+  panel.append(content);
+  panel.inert = true;
+  function measure() {
+    panel.style.height = panel.inert ? '0px' : getComputedStyle(content).height;
+  }
+  new ResizeObserver(measure).observe(content);
+  return {panel, setOpen(open) {
+    panel.inert = !open;
+    measure();
+  }};
+}
+
+// Keep native details as a fallback. Anchor both columns at their original
+// centered positions, excluding the changing panel from the centering math.
+document.querySelectorAll('.project-details').forEach((details, index) => {
+  const card = details.closest('.ultron-hero, .task-project');
+  const [media, copy] = card.children;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'detail-toggle';
+  button.textContent = details.querySelector('summary').textContent;
+  const {panel,setOpen} = makePanel(details.querySelector('p'), 'project-detail-' + index);
+  button.setAttribute('aria-controls', panel.id);
+  button.setAttribute('aria-expanded', 'false');
+  const group = document.createElement('div');
+  group.className = 'project-details';
+  group.append(button, panel);
+  details.replaceWith(group);
+  function align() {
+    const stacked = media.offsetWidth >= card.clientWidth * .75;
+    // Subtract before rounding so fractional line heights never move a focused button.
+    const collapsed = copy.getBoundingClientRect().height - panel.getBoundingClientRect().height;
+    const difference = stacked ? 0 : Math.round(media.offsetHeight - collapsed);
+    copy.style.marginBlock = Math.max(0, difference / 2) + 'px';
+    media.style.marginTop = Math.max(0, -difference / 2) + 'px';
+  }
+  card.classList.add('anchored');
+  const observer = new ResizeObserver(align);
+  observer.observe(media);
+  observer.observe(copy);
+  align();
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    setOpen(open);
   });
-}
-
-function initNavObserver() {
-  const sections = [...document.querySelectorAll("main section")];
-  const map = {};
-  navLinks.forEach(link => {
-    if (link.hash) map[link.hash.slice(1)] = link;
-  });
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(l => l.classList.remove("is-active"));
-        if (map[entry.target.id]) map[entry.target.id].classList.add("is-active");
-      }
-    });
-  }, { rootMargin: "-28% 0px -55% 0px", threshold: 0 });
-
-  sections.forEach(sec => observer.observe(sec));
-}
-
-function initRoleSwitcher() {
-  const items = [...document.querySelectorAll(".role-item")];
-  if (!items.length) return;
-  let currentIndex = 0;
-
-  window.setInterval(() => {
-    if (document.hidden || !heroVisible || prefersReducedMotion) return;
-    const nextIndex = (currentIndex + 1) % items.length;
-    const curr = items[currentIndex];
-    const next = items[nextIndex];
-    curr.classList.remove("active");
-    curr.classList.add("exiting");
-    next.classList.add("active");
-    window.setTimeout(() => curr.classList.remove("exiting"), 500);
-    currentIndex = nextIndex;
-  }, 2600);
-}
+});
 
 document.querySelectorAll('.skill-pills-grid').forEach((grid,index) => {
   const detail = document.createElement('p');
   detail.className = 'skill-detail';
-  detail.id = 'skill-detail-' + index;
   detail.setAttribute('role', 'status');
-  detail.hidden = true;
-  grid.after(detail);
+  const {panel,setOpen} = makePanel(detail, 'skill-detail-' + index);
+  grid.after(panel);
   const buttons = grid.querySelectorAll('button');
   buttons.forEach(button => {
-    button.setAttribute('aria-controls', detail.id);
+    button.setAttribute('aria-controls', panel.id);
     button.addEventListener('click', () => {
       const expand = button.getAttribute('aria-expanded') === 'false';
       buttons.forEach(item => item.setAttribute('aria-expanded', String(expand && item === button)));
-      detail.hidden = !expand;
-      detail.textContent = expand ? button.innerText.trim() + ' — ' + button.dataset.detail : '';
+      if (expand) detail.textContent = button.innerText.trim() + ' — ' + button.dataset.detail;
+      setOpen(expand);
     });
   });
 });
@@ -404,17 +380,12 @@ function updateScroll() {
   const rect = timeline.getBoundingClientRect();
   const position = Math.max(0, Math.min(1,(innerHeight*.65-rect.top)/rect.height));
   const depth = prefersReducedMotion ? 0 : Math.min(1,y / hero.offsetHeight);
+  updateSection(max > 0 && y >= max - 1);
   camera.scroll = depth;
   body.classList.toggle('scrolled',y > 500);
   progressBar.style.transform = 'scaleX(' + (max > 0 ? y/max : 0) + ')';
   timelineFill.style.transform = 'scaleY(' + position + ')';
   if (heroVisible || !depth || prefersReducedMotion) {
-    const fraction = Math.min(1,depth*2.65);
-    const eased = fraction*fraction*(3-2*fraction);
-    portrait.style.transform = mobile.matches && !prefersReducedMotion
-      ? 'perspective(850px) translateY(' + (eased*5) + 'px) rotateX(' + (eased*3) + 'deg) scale(' + (1-eased*.29) + ')'
-      : '';
-    if (mobile.matches) portrait.style.setProperty('--caption-scale', 1 / (1-eased*.29));
     hero.style.setProperty('--depth', depth*42+'px');
   }
 }
@@ -600,7 +571,6 @@ function createOrbit(canvas) {
 }
 const canvas = document.getElementById('scene');
 const hero = document.querySelector('.hero');
-const portrait = document.querySelector('.profile-card');
 const mobile = matchMedia('(max-width:960px)');
 const limited = isLowPowerDevice || navigator.deviceMemory <= 2 || navigator.connection?.saveData;
 const camera = { x:0, y:0, targetX:0, targetY:0, scroll:0 };
@@ -648,7 +618,7 @@ function syncScene() {
   last = nextDraw = 0;
   canvas.classList.remove('ready');
   canvas.style.visibility = 'hidden';
-  if (intro.isConnected || !orbitVisible || limited || document.hidden || prefersReducedMotion) return;
+  if (!orbitVisible || limited || document.hidden || prefersReducedMotion) return;
   if (draw === undefined) {
     try { draw = createOrbit(canvas) || null; } catch { draw = null; }
   }
@@ -669,24 +639,15 @@ canvas.addEventListener('webglcontextrestored', () => {
 });
 window.addEventListener('pagehide', () => cancelAnimationFrame(frame));
 window.addEventListener('pageshow', syncScene);
-function updatePause() {
-  pause.textContent = paused ? 'Play' : 'Pause';
-  startCertificateAutoplay();
-}
-pause.addEventListener('click', () => { paused = !paused; updatePause(); });
 motion.addEventListener('change', () => {
   prefersReducedMotion = motion.matches;
-  if (motion.matches) intro.remove();
-  paused = motion.matches;
   updateScroll();
   body.classList.toggle('motion', !motion.matches);
-  updatePause();
   syncScene();
 });
 document.addEventListener('visibilitychange', () => {
   body.classList.toggle('suspended', document.hidden);
   syncScene();
-  startCertificateAutoplay();
 });
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
@@ -694,9 +655,6 @@ if ('IntersectionObserver' in window) {
       if (entry.target === canvas) {
         orbitVisible = entry.isIntersecting;
         syncScene();
-      } else if (entry.target === achievementCarousel) {
-        isAchievementVisible = entry.isIntersecting;
-        startCertificateAutoplay();
       } else {
         heroVisible = entry.isIntersecting;
         if (heroVisible) updateScroll();
@@ -704,63 +662,17 @@ if ('IntersectionObserver' in window) {
       }
     }
   });
-  [canvas, achievementCarousel, document.querySelector('.hero')].forEach(el => observer.observe(el));
-  initNavObserver();
+  [canvas, document.querySelector('.hero')].forEach(el => observer.observe(el));
+  new ResizeObserver(updateScroll).observe(document.querySelector("main"));
 }
 
 try { setTheme(localStorage.getItem('portfolio-theme') || 'dark'); } catch {}
 initTiltCards();
-initRoleSwitcher();
 initScrollProgress();
-updatePause();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 // About motion is independent of the hero canvas and certificate carousel.
 (() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width: 680px)');
-
-  function controlMotion(root, subject, update) {
-    const toggle = root.querySelector('.motion-toggle');
-    let visible = false, entered = false, paused = false, hovered = false, touching = false;
-    function sync() {
-      const active = visible && !document.hidden && !paused && !hovered &&
-        !touching && !root.querySelector(':focus-visible:not(.motion-toggle)') && !reduced.matches;
-      toggle.textContent = paused ? 'Play' : 'Pause';
-      toggle.setAttribute('aria-label', toggle.textContent + ' ' + subject);
-      update(active, entered);
-    }
-    toggle.addEventListener('click', () => { paused = !paused; sync(); });
-    const surface = root.querySelector('.photo-deck, .skill-orbits');
-    surface.addEventListener('pointerenter', event => {
-      hovered = event.pointerType === 'mouse';
-      sync();
-    });
-    surface.addEventListener('pointerleave', () => { hovered = false; sync(); });
-    // Hold autoplay during a press, then give each manual move a full interval.
-    root.addEventListener('pointerdown', event => {
-      if (!event.isPrimary) return;
-      touching = true;
-      sync();
-    });
-    function release(event) {
-      if (!event.isPrimary || !touching) return;
-      touching = false;
-      sync();
-    }
-    window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', release);
-    root.addEventListener('focusin', sync);
-    root.addEventListener('focusout', () => queueMicrotask(sync));
-    document.addEventListener('visibilitychange', sync);
-    reduced.addEventListener('change', sync);
-    new IntersectionObserver(entries => {
-      const entry = entries[entries.length - 1];
-      visible = entry.isIntersecting;
-      if (entry.intersectionRatio >= .4) entered = true;
-      sync();
-    }, { threshold: [0, .4] }).observe(root.querySelector('.skill-orbits') || root);
-    sync();
-  }
 
   function initPhotos(stack) {
     const deck = stack.querySelector('.photo-deck');
@@ -771,13 +683,14 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
     const previous = stack.querySelector('[aria-label="Previous photo"]');
     const next = stack.querySelector('[aria-label="Next photo"]');
     const counter = stack.querySelector('.photo-count');
-    let current = 0, timer, start;
+    let current = 0, start;
     function move(step) {
       current = (current + step + count) % count;
       photos.forEach((photo, i) => {
         const offset = (i - current + count) % count;
+        // Keep the next and previous photos on their respective sides across wraparound.
         photo.dataset.slot = offset === 0 ? 'front' : offset === 1 ? 'right' :
-          offset === count - 1 ? 'left' : 'hidden';
+          offset === count - 1 ? 'left' : offset <= count / 2 ? 'back-right' : 'back-left';
         photo.setAttribute('aria-hidden', String(offset !== 0));
       });
       counter.textContent = (current + 1) + ' / ' + count;
@@ -804,69 +717,88 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
       if (Math.abs(dx) > Math.max(35, Math.abs(event.clientY - start.clientY))) move(dx < 0 ? 1 : -1);
       start = null;
     });
-    controlMotion(stack, 'photo rotation', active => {
-      clearInterval(timer);
-      counter.setAttribute('aria-live', active ? 'off' : 'polite');
-      if (active) timer = setInterval(() => move(1), 3100);
-    });
+    counter.setAttribute('aria-live', 'polite');
   }
 
-  // Project the equirectangular texture onto a sphere once, then rotate by
-  // changing the sampled longitude. Both worlds share the UV lookup table.
-  async function globeRenderer(stage) {
+  // Project the existing cloud-covered map once. Only the two layers move.
+  async function paintWorlds(stage) {
     const map = new Image();
     map.src = 'assets/images/earth-surface.webp';
     await map.decode();
-    const size = small.matches ? 192 : 384;
-    const width = size * 4;
-    const texture = document.createElement('canvas');
-    texture.width = width;
-    texture.height = width / 2;
-    const source = texture.getContext('2d');
-    source.drawImage(map, 0, 0, width, width / 2);
-    const pixels = source.getImageData(0, 0, width, width / 2).data;
-    const light = new Uint8Array(pixels.length / 4);
-    for (let i = 0; i < light.length; i++) {
-      light[i] = (pixels[i*4] + pixels[i*4+1] * 2 + pixels[i*4+2]) / 4;
-    }
-    const longitude = new Uint16Array(size * size);
-    const row = new Uint32Array(size * size);
-    for (let y = 0; y < size; y++) {
-      const v = (2*y + 1) / size - 1;
-      const radius = Math.sqrt(1 - v*v);
-      const latitude = Math.floor((.5 + Math.asin(v) / Math.PI) * width / 2);
-      for (let x = 0; x < size; x++) {
-        const u = ((2*x + 1) / size - 1) / radius;
-        const i = y * size + x;
-        if (Math.abs(u) > 1) continue;
-        longitude[i] = (.5 + Math.asin(u) / (2*Math.PI)) * width;
-        row[i] = latitude * width;
-      }
-    }
-    const worlds = [...stage.querySelectorAll('canvas')].map((canvas, index) => {
+    const source = document.createElement('canvas');
+    const w = source.width = map.naturalWidth;
+    const h = source.height = map.naturalHeight;
+    const ctx = source.getContext('2d');
+    ctx.drawImage(map, 0, 0);
+    const texture = ctx.getImageData(0, 0, w, h).data;
+    const size = small.matches ? 320 : 560;
+    for (const [index, canvas] of stage.querySelectorAll('canvas').entries()) {
       canvas.width = canvas.height = size;
       const context = canvas.getContext('2d');
-      const image = context.createImageData(size, size);
-      const palette = new Uint8ClampedArray(256 * 4);
-      for (let i = 0; i < 256; i++) {
-        const color = index ? [i*1.7, i*.96-11, i*.73-8] : [i*1.04-20, i*1.32, i*1.45+38];
-        palette.set([...color, 255], i*4);
-      }
-      const shades = new Uint32Array(palette.buffer);
-      const frame = new Uint32Array(image.data.buffer);
-      let previous;
-      return time => {
-        const turns = index ? .06 - time/188 : -.26 + time/156;
-        const offset = Math.floor((turns % 1 + 1) * width);
-        if (offset === previous) return;
-        previous = offset;
-        for (let i = 0; i < frame.length; i++) {
-          if (longitude[i]) frame[i] = shades[light[row[i] + (longitude[i] + offset) % width]];
+      const frame = context.createImageData(size, size);
+      const out = frame.data;
+      const latitude = index ? .26 : .35;
+      const longitude = index ? .582 : .265;
+      const sin = Math.sin(latitude), cos = Math.cos(latitude);
+      for (let y = 0; y < size; y++) {
+        const v = (2*y + 1) / size - 1;
+        for (let x = 0; x < size; x++) {
+          const u = (2*x + 1) / size - 1;
+          const r2 = u*u + v*v;
+          if (r2 > 1) continue;
+          const z = Math.sqrt(1 - r2);
+          const lon = longitude + Math.atan2(u, z*cos + v*sin) / (2*Math.PI);
+          const lat = .5 + Math.asin(v*cos - z*sin) / Math.PI;
+          const texel = 4 * (Math.floor(lat*h)*w + Math.floor((lon+1)%1*w));
+          const i = (y*size+x)*4;
+          // Grazing light leaves the contact side in shadow. The blue air
+          // brightens at the limb without recoloring the continents.
+          const sun = -.45*u - .73*v + .48*z;
+          const daylight = Math.max(0, Math.min(1, (sun+.15)*1.25));
+          const light = .095 + .95 * daylight ** .72;
+          const air = (1-z) ** 3 * (.5 + .5*daylight);
+          const rim = (1-z) ** 12;
+          out[i]   = texture[texel]*light + 36*air + 114*rim;
+          out[i+1] = texture[texel+1]*light + 105*air + 140*rim + 4;
+          out[i+2] = texture[texel+2]*light + 192*air + 154*rim + 14;
+          out[i+3] = 255;
         }
-        context.putImageData(image, 0, 0);
-      };
+      }
+      context.putImageData(frame, 0, 0);
+    }
+  }
+
+  function initEncounter(stage) {
+    // Both clips and the glowing line share the same jagged boundary.
+    // Coordinates are relative to the center of a 1000-unit square.
+    const edge = Array.from(stage.querySelector('#crust').points,
+      p => (50+p.x/10) + '% ' + (50+p.y/10) + '%').join(',');
+    stage.querySelectorAll('.hemisphere').forEach((half, i) => {
+      const side = i ? '100%' : '0%';
+      half.style.clipPath = 'polygon(' + side + ' 0,50% 0,' + edge + ',50% 100%,' + side + ' 100%)';
     });
-    return time => worlds.forEach(render => render(time));
+    let ready = false, visible = false;
+    const sync = () => stage.classList.toggle('entered', ready && visible && !motion.matches);
+    motion.addEventListener('change', sync);
+    const prepare = new IntersectionObserver(([view]) => {
+      if (!view.isIntersecting) return;
+      prepare.disconnect();
+      paintWorlds(stage).catch(() => {
+        stage.classList.add('map-fallback');
+      }).finally(() => {
+        ready = true;
+        stage.classList.add('painted');
+        sync();
+      });
+    }, {rootMargin:'600px'});
+    prepare.observe(stage);
+    new IntersectionObserver(entries => {
+      for (const view of entries) {
+        if (!view.isIntersecting) visible = false;
+        else if (view.intersectionRatio >= .15) visible = true;
+        sync();
+      }
+    }, {threshold:[0,.15]}).observe(stage);
   }
 
   function initOrbits(space) {
@@ -882,11 +814,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
     document.querySelectorAll('#skills .skill-node img').forEach(img => {
       skills.set(img.src.split('/').pop().split('.')[0], img);
     });
-    const paths = [...stage.querySelectorAll('ellipse')].map(ring => ({
-      matrix: ring.transform.baseVal.getItem(0).matrix,
-      rx: ring.rx.baseVal.value, ry: ring.ry.baseVal.value,
-      period: Number(ring.dataset.period), buttons: []
-    }));
+    const strip = space.querySelector('.tech-icons');
+    initEncounter(stage);
     let total = 0;
     for (const [category, keys] of groups) {
       const icons = keys.map(key => skills.get(key)).filter(Boolean);
@@ -903,57 +832,13 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').ca
         const name = names[i] + ' · ' + category;
         button.setAttribute('aria-label', name);
         button.append(img.cloneNode());
-        stage.append(button);
+        strip.append(button);
         const describe = () => { label.textContent = name; };
         for (const event of ['pointerenter','focus','click']) button.addEventListener(event, describe);
         if (!total) describe();
-        paths[total++ % paths.length].buttons.push(button);
+        total++;
       });
     }
-    if (!total) return space.remove();
-    let elapsed = 0, frame, last = 0, renderPlanets, started = false;
-    function draw() {
-      renderPlanets?.(elapsed);
-      for (const {matrix, rx, ry, period, buttons} of paths) {
-        buttons.forEach((button, i) => {
-          const angle = (i / buttons.length + elapsed / period) * 2 * Math.PI;
-          const depth = Math.sin(angle);
-          const x = rx * Math.cos(angle), y = ry * depth;
-          const dx = (matrix.a * x + matrix.c * y) / 6.4;
-          const dy = (matrix.b * x + matrix.d * y) / 6.4;
-          button.style.transform = 'translate(' + dx + 'cqw,' + dy + 'cqw) scale(' + (.94 + depth * .06) + ')';
-          button.style.setProperty('--depth', .83 + depth * .17);
-        });
-      }
-    }
-    function tick(now) {
-      if (!last) last = now;
-      const delta = now - last;
-      if (delta >= (small.matches ? 40 : 16)) {
-        elapsed += Math.min(delta, 100) / 1000;
-        last = now;
-        draw();
-      }
-      frame = requestAnimationFrame(tick);
-    }
-    draw();
-    controlMotion(space, 'skill orbits', (active, entered) => {
-      cancelAnimationFrame(frame);
-      if (!entered) return;
-      if (!started) {
-        started = true;
-        globeRenderer(stage).then(render => {
-          renderPlanets = render;
-          draw();
-          stage.classList.add('entered');
-        });
-      }
-      stage.classList.toggle('running', active);
-      if (active) {
-        last = 0;
-        frame = requestAnimationFrame(tick);
-      }
-    });
   }
 
   const stack = document.querySelector('#about .photo-stack');

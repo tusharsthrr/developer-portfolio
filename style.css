@@ -245,6 +245,7 @@ body.nav-hidden .site-header {
 }
 
 .site-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -469,10 +470,8 @@ h3 {
 
 /* Scroll Reveal */
 .motion [data-reveal] {
-  opacity: 0;
-  transform: perspective(1000px) translate3d(0, 18px, -12px) rotateX(1.5deg);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(6px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-reveal].is-visible {
@@ -595,14 +594,13 @@ h3 {
   box-shadow: 0 8px 26px rgba(56, 189, 248, 0.3);
 }
 
+@media (hover:hover) {
 .button.primary:hover {
-  transform: translateY(-2px);
   box-shadow: 0 12px 32px rgba(56, 189, 248, 0.45);
 }
-
-.button.primary:hover .btn-arrow {
-  transform: translateX(3px);
 }
+
+
 
 .button.glass {
   background: rgba(56, 189, 248, 0.1);
@@ -611,11 +609,12 @@ h3 {
   backdrop-filter: blur(12px);
 }
 
+@media (hover:hover) {
 .button.glass:hover {
   background: rgba(56, 189, 248, 0.2);
   border-color: var(--accent);
-  transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(56, 189, 248, 0.22);
+}
 }
 
 .button.carbon {
@@ -624,9 +623,10 @@ h3 {
   color: var(--text);
 }
 
+@media (hover:hover) {
 .button.carbon:hover {
   background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
+}
 }
 
 
@@ -636,9 +636,11 @@ h3 {
   color: var(--text);
 }
 
+@media (hover:hover) {
 .button.ghost:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
 }
 
 /* ==========================================================================
@@ -777,8 +779,8 @@ body.light-mode .hero-name-gradient {
   font-weight: 600;
   color: var(--accent);
   opacity: 0;
-  transform: translateY(100%);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+  transform: translateY(3px);
+  transition: transform var(--feedback), opacity var(--feedback);
 }
 
 .role-item.active {
@@ -1074,10 +1076,12 @@ body.light-mode .achievement-tags span {
   transition: var(--transition-fast);
 }
 
+@media (hover:hover) {
 .carousel-arrow:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
+}
 }
 
 .carousel-arrow svg {
@@ -1718,7 +1722,7 @@ main { overflow:clip }
 .section,.site-header { width:min(1440px,100% - 2 * var(--gutter)) }
 .site-header { top:calc(18px + env(safe-area-inset-top)); padding:0 11px 0 14px; height:68px; background:var(--header-bg) }
 .brand-avatar img { object-fit:cover; object-position:center 22% }
-.site-nav a,.theme-toggle,.nav-toggle,.view-cert-modal-btn,.pause,.form-retry-btn,.certificate-zoom-close {
+.site-nav a,.theme-toggle,.nav-toggle,.view-cert-modal-btn,.form-retry-btn,.certificate-zoom-close {
   min-height:44px; min-width:44px;
 }
 .site-nav a { display:flex; align-items:center; border:1px solid transparent }
@@ -1784,12 +1788,12 @@ h2 { text-wrap:balance; letter-spacing:-.045em; font-weight:600 }
 .ultron-preview-details p:last-child,.ultron-description p { color:var(--muted); margin:12px 0 0 }
 .ultron-info { padding:0 2vw }
 .ultron-tech-tags,.skill-pills-grid { margin-top:22px; gap:10px }
-.tech-tag,.skill-node,.pause { color:var(--text); background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:7px 12px; font-size:13px }
+.tech-tag,.skill-node { color:var(--text); background:var(--accent-soft); border:1px solid var(--line); border-radius:12px; padding:7px 12px; font-size:13px }
 .ultron-actions { margin-top:28px }
 .skills-categories { align-items:stretch }
 .skills-category-card:first-child { grid-column:1/-1 }
 .skill-node { display:flex; align-items:center; gap:10px; min-height:48px; transition:transform .24s,border-color .24s }
-.skill-node:hover,.skill-node:active { transform:translateY(-3px); border-color:var(--accent) }
+@media (hover:hover) { .skill-node:hover { border-color:var(--accent) } }
 .skill-node img { background:#f5f6ff; padding:3px; border-radius:7px }
 .skill-category-head .mono-tag { font-size:11px; color:var(--accent) }
 .skill-category-head h3 { margin-top:6px; font-size:22px }
@@ -1803,7 +1807,7 @@ h2 { text-wrap:balance; letter-spacing:-.045em; font-weight:600 }
 .certificate-zoom-body img { max-height:calc(100dvh - 74px) }
 .certificate-zoom-close { top:5px; right:6px }
 body:has(dialog[open]) { overflow:hidden }
-.pause { margin-right:auto }
+
 .contact-form input,.contact-form textarea { font-size:16px }
 .social-meta small { white-space:normal }
 .fixed-pfp { bottom:calc(16px + env(safe-area-inset-bottom)); right:max(12px,env(safe-area-inset-right)) }
@@ -1880,48 +1884,15 @@ body:has(dialog[open]) { overflow:hidden }
 @media(min-width:1600px) { .hero { min-height: min(100svh,1350px) } }
 
 .skill-node[aria-expanded=true] { border-color:var(--accent); background:var(--purple-soft) }
-.skill-detail { color:var(--muted); margin:18px 0 0; font-size:15px }
+.skill-detail { color:var(--muted); margin:0; padding-top:18px; font-size:15px }
 .role-item:not(.active) { visibility:hidden }
 .role-item.exiting { visibility:visible }
 @media (min-width:961px) {
   .orbit { transform:translate(-50%,calc(-50% + var(--depth,0px))) }
 }
 
-/* The greeting is decorative. It releases itself even if scripting fails. */
-.intro { display:none }
 .orbit canvas { opacity:0; transition:opacity .45s ease }
 .orbit canvas.ready { opacity:1 }
-@media (prefers-reduced-motion:no-preference) {
-  .intro {
-    display:grid; place-items:center; position:fixed; inset:0; z-index:10001;
-    pointer-events:none; text-align:center; color:#f6f7ff;
-    background:radial-gradient(ellipse 65% 50% at 54% 54%,#171932,#05060d 78%);
-    animation:curtain 2.25s both;
-  }
-  .intro-copy { width:92%; perspective:900px }
-  .intro-name { font:550 clamp(21px,5.6vw,94px)/1.12 Sora,sans-serif; letter-spacing:-.045em }
-  .intro-name span { display:inline-block; animation:focus-in .78s cubic-bezier(.2,.75,.2,1) both }
-  .intro-name span:nth-child(2) { animation-delay:.13s; color:#d6ddff }
-  .intro-name span:last-child { animation-delay:.26s; color:#c3bcf4 }
-  .intro p {
-    margin:clamp(16px,2vw,36px) auto 0; color:#c5c9df; font-size:clamp(14px,1.35vw,22px);
-    line-height:1.55; text-wrap:balance; animation:focus-in .62s .48s both;
-  }
-  .intro-name::after {
-    content:""; display:block; width:min(520px,65vw); height:1px; margin:clamp(14px,2vw,32px) auto 0;
-    background:linear-gradient(90deg,transparent,#979ef5,#ffe3d7,#979ef5,transparent);
-    box-shadow:0 2px 27px #ac9bff; animation:beam 1.4s ease both;
-  }
-}
-@keyframes focus-in {
-  from { opacity:0; transform:translate3d(0,14px,-50px) rotateX(-14deg); filter:blur(6px) }
-  to { opacity:1; transform:none; filter:blur(0) }
-}
-@keyframes beam { from { transform:scaleX(0) } to { transform:scaleX(1) } }
-@keyframes curtain {
-  0%,72% { opacity:1; visibility:visible }
-  100% { opacity:0; visibility:hidden; transform:scale(1.04) }
-}
 .scroll-progress { width:100%; transform-origin:left; transform:scaleX(0) }
 .timeline-progress { height:100%; transform-origin:top; transform:scaleY(0) }
 .orbit { overflow:hidden }
@@ -1932,10 +1903,12 @@ body:has(dialog[open]) { overflow:hidden }
   background:radial-gradient(ellipse at 50% 54%,transparent 35%,#70152625 78%,#17091170);
 }
 .ultron-preview-card { position:relative; transition:border-color .4s }
+@media (hover:hover) {
 .ultron-preview-card:hover { border-color:#ff625c65 }
+}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .skill-node img { transition:transform .35s cubic-bezier(.16,1,.3,1) }
-  .skill-node:hover img { transform:perspective(180px) rotateY(-16deg) translateZ(12px) }
+  .skill-node img { transition:transform var(--feedback) }
+  .skill-node:hover img { transform:translateY(-1px) }
   .site-nav a { transition:background-color .22s,color .22s,border-color .22s }
   .skills-category-card:hover { border-color:#c3bcf454 }
 }
@@ -1978,9 +1951,7 @@ body:has(dialog[open]) { overflow:hidden }
   .brand { min-height:44px }
 }
 @media(max-width:680px) {
-  .intro-name { font-size:clamp(32px,9vw,48px) }
-  .intro-name span:first-child { display:block }
-  .intro p { max-width:270px }
+
   .hero-badge-row { gap:4px }
   .hero-status-pill { font-size:12px }
   .hero-identity { line-height:1.42; font-size:14px }
@@ -1988,7 +1959,7 @@ body:has(dialog[open]) { overflow:hidden }
   .hero-actions .button { min-height:44px }
   .role-item { font-size:16px }
   .profile-card { width:clamp(148px,48vw,196px) }
-  .profile-hud { bottom:10px; white-space:nowrap; display:flex; justify-content:center; transform:scale(var(--caption-scale,1)); transform-origin:bottom }
+  .profile-hud { bottom:10px; white-space:nowrap; display:flex; justify-content:center;  }
   .hud-tag { font-size:9px; padding:5px 9px; letter-spacing:0 }
   .orbit { width:206%; top:67% }
   .ultron-preview-inner { display:block }
@@ -2062,16 +2033,6 @@ body.light-mode {
 @media (max-width:960px) and (min-height:501px) {
   /* Place the shadow just clear of the portrait without moving the photo. */
   .light-mode .orbit { left:41%; top:69%; width:min(232%,1240px) }
-}
-.light-mode .intro {
-  color:var(--text);
-  background:radial-gradient(ellipse 60% 54% at 52% 50%,#fcfdff,#e5ebfa 72%,#d9dff1);
-}
-.light-mode .intro-name span:nth-child(2) { color:var(--accent) }
-.light-mode .intro-name span:last-child { color:var(--purple) }
-.light-mode .intro p { color:var(--muted) }
-.light-mode .intro-name::after {
-  background:linear-gradient(90deg,transparent,#829ce2,#ad894d,#9282cb,transparent);
 }
 .light-mode .site-header {
   border-color:#fff9;
@@ -2212,6 +2173,8 @@ html:has(.switching-theme)::view-transition-new(root) {
   transform: scale(.72);
   pointer-events: none;
 }
+.photo-deck img[data-slot="back-left"] { transform:translateX(-34%) rotate(-14deg) scale(.72) }
+.photo-deck img[data-slot="back-right"] { transform:translateX(34%) rotate(14deg) scale(.72) }
 .photo-deck img[data-slot="left"], .photo-deck img[data-slot="right"] {
   opacity: .78;
   z-index: 1;
@@ -2226,11 +2189,11 @@ html:has(.switching-theme)::view-transition-new(root) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .photo-deck.ready img {
-    transition: transform .75s cubic-bezier(.22,1.28,.32,1), opacity .45s;
+    transition: transform .42s cubic-bezier(.22,.8,.32,1), opacity .3s;
   }
 }
 .photo-controls { display: flex; justify-content: center; align-items: center; gap: 8px }
-.photo-controls button, #about .motion-toggle {
+.photo-controls button {
   border-radius: 100px;
   background: var(--accent-soft);
   border: 1px solid var(--line-strong);
@@ -2238,12 +2201,11 @@ html:has(.switching-theme)::view-transition-new(root) {
   min-height: 44px;
   font-size: 20px;
 }
-#about .motion-toggle { font: 600 13px Inter,sans-serif; min-width: 78px }
 .photo-count { font: 13px Consolas,monospace; color: var(--muted); white-space: nowrap }
 .photo-controls button { touch-action: manipulation; min-width: 46px; min-height: 46px }
 .photo-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 @media (hover: hover) {
-  .photo-controls button:hover, #about .motion-toggle:hover { border-color: var(--accent) }
+  .photo-controls button:hover { border-color: var(--accent) }
 }
 .tech-space {
   --ring-a: #77ddff;
@@ -2265,7 +2227,7 @@ html:has(.switching-theme)::view-transition-new(root) {
 .orbit-panel {
   position: relative;
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 48%, #382361 0, #10152e 48%, #050711 82%);
+  background: radial-gradient(ellipse at 50% 48%, #122344, #070d1d 60%, #030611);
   border: 1px solid #939cff36;
   border-radius: 22px;
   color: #eff5ff;
@@ -2286,78 +2248,70 @@ html:has(.switching-theme)::view-transition-new(root) {
               radial-gradient(circle, #ffd6ac .9px, transparent 1.4px) 73px 26px/151px 83px;
   filter: drop-shadow(0 0 3px #a7c2ff);
 }
-.skill-orbits { position: relative; aspect-ratio: 4/3; container-type: inline-size }
-.skill-orbits svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.skill-orbits ellipse { fill: none; stroke: #a9cfff; stroke-width: 1.4; opacity: .44 }
-.skill-orbits ellipse + ellipse { stroke: #ffc3b0 }
-.earth, .orbit-icon, .seam {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  border-radius: 50%;
-  aspect-ratio: 1;
+/* A 1000 x 1000 collision plane, cropped to the 4:3 window. */
+.skill-orbits { position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:22px }
+.collision {
+  position:absolute; width:100%; aspect-ratio:1; top:50%;
+  transform:translateY(-50%) rotate(28deg);
+  opacity:0;
 }
+.painted .collision { opacity:1 }
+.hemisphere { position:absolute; inset:0; --approach:-16.30435%; --touch:-5.43478% }
+.hemisphere.far { --approach:16.30435%; --touch:5.43478% }
 .earth {
-  --rim: #56bfff;
-  --drift: -24%;
-  width: 32%;
-  left: 33.2%;
-  background: #071633;
-  box-shadow: 0 0 3px #fff, 0 0 12px var(--rim), 0 0 38px #3094ff88;
+  position:absolute; width:46%; height:46%; left:6.5%; top:27%;
+  border-radius:50%; background:#071426;
+  box-shadow:0 0 2px #bcdfff, 0 0 7px #4baaff90, 0 0 24px #247dff36;
+  rotate:-28deg;
 }
-.earth.ember {
-  --rim: #ff7650;
-  --drift: 24%;
-  left: 66.8%;
-  background: #2a0910;
-  box-shadow: 0 0 3px #ffdfcc, 0 0 12px var(--rim), 0 0 38px #f43d2588;
-}
-.earth canvas { display: block; width: 100%; height: 100%; border-radius: inherit; transform: rotate(-15deg) }
-.ember canvas { transform: rotate(12deg) }
-.earth::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at 78% 38%, transparent 22%, #03051940 50%, #010214eb 86%);
-  box-shadow: inset -3px 0 6px #f0f7ff, inset -10px 0 20px var(--rim), inset 0 0 4px var(--rim);
-}
-.ember::after { transform: scaleX(-1) }
+.far .earth { left:47.5% }
+.map-fallback .earth { background:radial-gradient(circle at 30% 20%,#649fd0,#183963 45%,#020714 80%) }
 .seam {
-  width: 2px;
-  height: 37%;
-  background: linear-gradient(transparent, #cfacff 22%, #fff 45% 55%, #cfacff 78%, transparent);
-  box-shadow: 0 0 5px #fff, 0 0 14px 3px #9e63ff;
+  position:absolute; width:20%; height:22%; top:39%; left:40%; overflow:visible;
+  opacity:.62; pointer-events:none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .skill-orbits:not(.entered) .earth { transform: translateX(var(--drift)) }
-  .skill-orbits:not(.entered) .seam { opacity: 0 }
-  .entered .earth { animation: converge 2.6s cubic-bezier(.2,.6,.22,1) both paused }
-  .entered .seam { animation: ignite 1.3s 1s both paused }
-  .entered.running :is(.earth,.seam) { animation-play-state: running }
+.sparks { opacity:0; transform-origin:center }
+@media (prefers-reduced-motion:no-preference) {
+  .skill-orbits:not(.entered) .earth { translate:var(--approach) 0 }
+  .skill-orbits:not(.entered) .seam { opacity:0 }
+  .entered .earth { animation:converge 3.55s linear both }
+  .entered .seam { animation:ignite 2.32s 2.21s ease-out both }
+  .entered .fissure { animation:fracture 1.36s 2.21s cubic-bezier(.28,.65,.4,1) both }
+  .entered .sparks { animation:embers 1.08s 3.32s ease-out both }
 }
-@keyframes converge { from { transform: translateX(var(--drift)) } to { transform: translateX(0) } }
-@keyframes ignite { from { opacity: 0 } to { opacity: 1 } }
+/* Radius 230. Centers move from ±280 through tangency (±230) to ±205.
+   Individual translate acts along the collision axis before canvas rotation. */
+@keyframes converge {
+  from { translate:var(--approach) 0 }
+  59.155% { translate:var(--touch) 0; animation-timing-function:cubic-bezier(.35,.48,.62,1) }
+  to { translate:0 0 }
+}
+@keyframes fracture {
+  from { clip-path:inset(50% 0) }
+  to { clip-path:inset(0 0) }
+}
+@keyframes ignite {
+  0% { opacity:0 }
+  28%,54% { opacity:1 }
+  100% { opacity:.62 }
+}
+@keyframes embers {
+  0% { opacity:0; transform:scale(.96) }
+  20% { opacity:.85 }
+  100% { opacity:0; transform:scale(1.34) }
+}
+.tech-icons {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:6px;
+  padding:6px 8px 10px; position:relative; max-width:470px; margin:auto;
+}
 .orbit-icon {
-  width: clamp(25px, 7.6cqw, 48px);
-  padding: 0;
-  display: grid;
-  place-items: center;
-  background: #f2f5ff;
-  box-shadow: 0 0 0 2px #e2e6ff38, 0 4px 14px #0005;
-  opacity: var(--depth);
-  touch-action: manipulation;
+  flex:none; width:44px; height:44px; padding:0; display:grid; place-items:center;
+  border-radius:50%; background:#edf3ff; touch-action:manipulation;
 }
-.orbit-icon img { width: 64%; height: 64%; object-fit: contain; pointer-events: none }
-.orbit-icon:focus-visible {
-  opacity: 1;
-  outline: 2px solid white;
-  outline-offset: 2px;
-  z-index: 3;
-}
-@media (hover: hover) {
-  .orbit-icon:hover { opacity: 1; box-shadow: 0 0 14px #b9a2ff }
+.orbit-icon img { width:64%; height:64%; object-fit:contain; pointer-events:none }
+.orbit-icon:focus-visible { outline:2px solid white; outline-offset:2px }
+@media (hover:hover) {
+  .orbit-icon:hover { box-shadow:0 0 12px #91abff }
 }
 .orbit-label {
   text-align: center;
@@ -2374,18 +2328,79 @@ html:has(.switching-theme)::view-transition-new(root) {
   .orbit-key { display: contents }
   .orbit-key h3 { grid-row: 1 }
   .orbit-key dl, .orbit-key dt:first-child { margin: 0 }
-  #about .orbit-key .motion-toggle { justify-self: start }
 }
 @media (max-width: 540px) {
   .tech-space { padding: 22px 14px }
-  .photo-deck.ready img { transition-duration: .5s }
+
   .photo-controls { gap: 5px }
   .orbit-label { font-size: 12px }
-  .skill-orbits ellipse { stroke-width: 2 }
+
   .orbit-panel::after { filter: none }
-  .earth, .earth.ember { box-shadow: 0 0 9px var(--rim) }
-  .earth::after { box-shadow: inset -2px 0 4px #fff, inset -5px 0 10px var(--rim) }
+
+
 }
-@media (prefers-reduced-motion: reduce) {
-  #about .motion-toggle { display: none }
+
+
+/* Small motion cues share the existing theme and leave native navigation intact. */
+.nav-indicator {
+  position:absolute; left:0; top:0; width:28px; height:2px;
+  background:var(--accent); border-radius:2px; pointer-events:none;
+  transition:transform .26s cubic-bezier(.2,.75,.25,1);
+}
+@media(max-width:960px) {
+  .nav-indicator { margin-left:calc(-50% + 53px) }
+}
+
+:root { --feedback: 190ms cubic-bezier(.25,.65,.3,1) }
+.stat-item [data-count] { justify-self:center; min-width:1.25em; font-variant-numeric:tabular-nums }
+.anchored { align-items:start }
+.project-details { margin-top:10px }
+.project-details :is(summary,.detail-toggle) {
+  display:inline-flex; align-items:center; min-height:44px; gap:9px;
+  cursor:pointer; color:var(--accent); font:600 14px Inter,sans-serif;
+}
+.project-details summary::-webkit-details-marker { display:none }
+.project-details :is(summary,.detail-toggle)::after {
+  content:""; width:8px; height:8px; border:solid currentColor; border-width:0 2px 2px 0;
+  transform:rotate(45deg); transition:transform var(--feedback);
+}
+.project-details[open] summary::after, .detail-toggle[aria-expanded=true]::after { transform:rotate(225deg) }
+.ultron-description .project-details p { margin:0; padding-bottom:10px }
+.detail-panel {
+  height:0; overflow:hidden;
+  transition:height 340ms cubic-bezier(.33,0,.2,1);
+}
+.detail-panel p { transition:opacity 220ms ease, transform 260ms ease }
+.detail-panel[inert] p { opacity:0; transform:translateY(-4px) }
+:is(button,.button,summary):focus-visible {
+  outline:3px solid var(--accent); outline-offset:3px;
+}
+.role-switcher:focus-visible { outline-offset:-3px }
+.role-switcher { scroll-margin-block:0 }
+:is(button,.button,summary) {
+  touch-action:manipulation;
+  transition:background-color var(--feedback),border-color var(--feedback),box-shadow var(--feedback),color var(--feedback);
+}
+:is(button,.button):active { box-shadow:inset 0 0 0 2px var(--line-strong) }
+.button :is(.btn-arrow,.btn-icon), .carousel-arrow svg {
+  transition:transform var(--feedback),opacity var(--feedback),translate var(--feedback);
+}
+.button.primary .btn-arrow { transform:translateX(-1px); opacity:.82 }
+.button.primary:is(:focus-visible,:active) .btn-arrow {
+  transform:translateX(2px); opacity:1;
+}
+:is(.carousel-arrow,.button):active :is(svg,.btn-icon) { transform:scale(.92) }
+@media (hover:hover) and (pointer:fine) {
+  .button.primary:hover .btn-arrow { transform:translateX(2px); opacity:1 }
+  .button:hover .btn-icon { transform:translateY(-1px) }
+  .detail-toggle:hover::after { translate:0 1px }
+}
+@media (min-width:961px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .magnetic:hover .btn-arrow { translate:var(--pull-x,0) var(--pull-y,0) }
+  .ultron-hero .ultron-preview-card::after {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+    background:radial-gradient(190px circle at var(--mouse-x) var(--mouse-y),#91b5ff26,transparent);
+    transition:opacity .22s;
+  }
+  .ultron-hero .ultron-preview-card:hover::after { opacity:1 }
 }

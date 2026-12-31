@@ -1,5 +1,5 @@
 const prefix = 'tushar-portfolio-cache-';
-const cacheName = prefix + 'v18';
+const cacheName = prefix + 'v21';
 const core = [
   './', './index.html', './style.min.css', './script.min.js', './404.html',
   './task-manager.html', './assets/fonts/fonts.css', './assets/fonts/inter.woff2',
