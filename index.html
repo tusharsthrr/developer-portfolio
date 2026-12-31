@@ -209,12 +209,12 @@
 
           <div class="stats-grid">
             <div class="stat-item">
-              <strong data-count="3" aria-label="3">3</strong>
-              <span>Selected Projects</span>
+              <strong data-count="5" aria-label="5+">5+</strong>
+              <span>Projects Built</span>
             </div>
             <div class="stat-item">
-              <strong data-count="7" aria-label="7">7</strong>
-              <span>Certifications</span>
+              <strong data-count="7" aria-label="7+">7+</strong>
+              <span>Certifications Earned</span>
             </div>
             <div class="stat-item">
               <strong>Frontend</strong>
@@ -230,7 +230,7 @@
           if (motion.matches || !window.IntersectionObserver) return;
           const stats = document.querySelector('.stats-grid');
           const digits = [...stats.querySelectorAll('[data-count]')];
-          const finish = () => digits.forEach(el => el.textContent = el.dataset.count);
+          const finish = () => digits.forEach(el => el.textContent = el.dataset.count + '+');
           let frame;
           const observer = new IntersectionObserver(([entry]) => {
             if (entry.intersectionRatio < .5) return;
@@ -241,7 +241,7 @@
               progress += Math.min(60, now - (last ?? now)) / 840;
               last = now;
               for (const el of digits) {
-                const next = String(Math.round(Math.min(progress, 1) * Number(el.dataset.count)));
+                const next = String(Math.round(Math.min(progress, 1) * Number(el.dataset.count))) + '+';
                 if (next !== el.textContent) el.textContent = next;
               }
               if (progress < 1) frame = requestAnimationFrame(count);
@@ -254,7 +254,7 @@
             finish();
           }, {once:true});
           observer.observe(stats);
-          digits.forEach(el => el.textContent = '0');
+          digits.forEach(el => el.textContent = '0+');
         })();
       </script>
 
@@ -982,8 +982,8 @@
                 </svg>
               </span>
               <div class="highlight-info">
-                <strong>3 Selected Projects</strong>
-                <span>Featured in this portfolio</span>
+                <strong>5+ Projects Built</strong>
+                <span>3 featured in this portfolio</span>
               </div>
             </div>
             <div class="highlight-card">
@@ -997,7 +997,7 @@
                 </svg>
               </span>
               <div class="highlight-info">
-                <strong>7 Certifications</strong>
+                <strong>7+ Certifications Earned</strong>
                 <span>IITB, Samsung, etc.</span>
               </div>
             </div>
