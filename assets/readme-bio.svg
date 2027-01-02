@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-label="Tushar's developer bio">
+  <rect x="1" y="1" width="798" height="318" rx="14" fill="#0d1117" stroke="#30363d"/><path d="M1 48H799" stroke="#30363d"/><circle cx="25" cy="24" r="6" fill="#ff5f57"/><circle cx="45" cy="24" r="6" fill="#febc2e"/><circle cx="65" cy="24" r="6" fill="#28c840"/><text x="86" y="30" fill="#8b949e" font-family="monospace" font-size="16">bio.js</text>
+  <defs>
+    <clipPath id="a"><rect x="30" y="64" width="740" height="26"><animate attributeName="width" values="0;740;740;0" keyTimes="0;0.09;0.96;1" dur="20s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="b"><rect x="30" y="94" width="740" height="26"><animate attributeName="width" values="0;0;740;740;0" keyTimes="0;0.09;0.25;0.96;1" dur="20s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="c"><rect x="30" y="124" width="740" height="26"><animate attributeName="width" values="0;0;740;740;0" keyTimes="0;0.25;0.40;0.96;1" dur="20s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="d"><rect x="30" y="154" width="740" height="26"><animate attributeName="width" values="0;0;740;740;0" keyTimes="0;0.40;0.54;0.96;1" dur="20s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="e"><rect x="30" y="184" width="740" height="26"><animate attributeName="width" values="0;0;740;740;0" keyTimes="0;0.54;0.66;0.96;1" dur="20s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="f"><rect x="30" y="214" width="740" height="26"><animate attributeName="width" values="0;0;740;740;0" keyTimes="0;0.66;0.78;0.96;1" dur="20s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="g"><rect x="30" y="244" width="740" height="26"><animate attributeName="width" values="0;0;740;740;0" keyTimes="0;0.78;0.81;0.96;1" dur="20s" repeatCount="indefinite"/></rect></clipPath>
+  </defs>
+  <g font-family="monospace" font-size="18" fill="#c9d1d9" xml:space="preserve">
+    <text x="30" y="84" clip-path="url(#a)"><tspan fill="#ff7b72">const</tspan> <tspan fill="#d2a8ff">tushar</tspan> = {</text>
+    <text x="30" y="114" clip-path="url(#b)">  <tspan fill="#79c0ff">role</tspan>: <tspan fill="#a5d6ff">"BCA Student &amp; Aspiring Full Stack Developer"</tspan>,</text>
+    <text x="30" y="144" clip-path="url(#c)">  <tspan fill="#79c0ff">focus</tspan>: [<tspan fill="#a5d6ff">"Responsive Web Apps"</tspan>, <tspan fill="#a5d6ff">"UI &amp; Design"</tspan>],</text>
+    <text x="30" y="174" clip-path="url(#d)">  <tspan fill="#79c0ff">stack</tspan>: [<tspan fill="#a5d6ff">"HTML"</tspan>, <tspan fill="#a5d6ff">"CSS"</tspan>, <tspan fill="#a5d6ff">"JavaScript"</tspan>],</text>
+    <text x="30" y="204" clip-path="url(#e)">  <tspan fill="#79c0ff">tools</tspan>: [<tspan fill="#a5d6ff">"Figma"</tspan>, <tspan fill="#a5d6ff">"Netlify"</tspan>],</text>
+    <text x="30" y="234" clip-path="url(#f)">  <tspan fill="#79c0ff">building</tspan>: <tspan fill="#a5d6ff">"Developer Portfolio"</tspan></text>
+    <text x="30" y="264" clip-path="url(#g)">};</text>
+  </g></svg>
