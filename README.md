@@ -15,6 +15,8 @@ A responsive portfolio for projects, skills, achievements and a journey in web d
 
 [![Live Portfolio](https://img.shields.io/badge/LIVE-PORTFOLIO-535AC6?style=for-the-badge&logo=netlify&logoColor=white)](https://tusharsthrr.netlify.app) [![GitHub](https://img.shields.io/badge/VIEW-SOURCE-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tusharsthrr/developer-portfolio)
 
+![Animated bio.js: Tushar's role, focus, stack and tools](https://raw.githubusercontent.com/tusharsthrr/developer-portfolio/9af56fbe6f4c3ddad1d2043997c07f01a5108535/assets/readme-bio.svg)
+
 ## ✦ The experience
 
 Glassmorphism-inspired design, smooth animation and a responsive layout.
