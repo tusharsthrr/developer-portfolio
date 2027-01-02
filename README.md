@@ -78,12 +78,18 @@ Launch using Live Server or open `index.html` in your browser.
 
 ---
 
-## ◇ Connect
+## 🐍 Contribution Snake
+
+![GitHub contribution snake](assets/images/contribution-snake.svg)
+
+---
+
+## ◇ Connect With Me
 
 **Tushar Kumar Suthar** · BCA Student · Full Stack Developer in Progress
 
-[Portfolio](https://tusharsthrr.netlify.app) · [GitHub](https://github.com/tusharsthrr) · [LinkedIn](https://www.linkedin.com/in/tusharsthrr) ·
-[Instagram](https://www.instagram.com/tusharsthrr) · [X](https://x.com/tusharsthrr) · [Email](mailto:buildwithtushaar@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://tusharsthrr.netlify.app) · [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tusharsthrr) · [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/tusharsthrr) ·
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/tusharsthrr) · [![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/tusharsthrr) · [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:buildwithtushaar@gmail.com)
 
 ---
 
